@@ -4,15 +4,22 @@ Make local governance performance **visible, measurable and consequential** — 
 
 > 🔒 **Private repo.** Please don't make it public or share it outside the family — how this project is *framed* affects whether it survives. See `product/steering/horizons.md` §5.
 
-## 1. See it first — 2 minutes, no setup
+## 1. See it first
+
+Everything starts from **`index.html`** — pitch deck on the left, product mockups on the right.
+
+> ⚠️ Clicking an `.html` file *on github.com* shows you the source code, not the page. GitHub never renders HTML from a repo. Use either option below instead.
+
+**Option A — in your browser, nothing to install.** On the repo page: **`< > Code` → `Codespaces` → `Create codespace on develop`**. It boots, starts a web server automatically, and pops open the preview. The forwarded port is private — only you, as a collaborator, can reach it.
+
+**Option B — on your machine.**
 
 ```bash
 git clone https://github.com/csamprajan/naadi.git && cd naadi
-open pitch/naadi-pitch.html          # 10-slide pitch — arrow keys or space to advance
-open product/mockups/index.html      # walkthrough → 12 clickable product screens
+open index.html          # macOS   (Linux: xdg-open · Windows: start)
 ```
 
-*Linux:* `xdg-open` · *Windows:* `start` · *If anything renders oddly:* `python3 -m http.server 8080` then open <http://localhost:8080>
+Or serve it: `python3 -m http.server 8080` → <http://localhost:8080>
 
 ## 2. Then read, in this order
 
