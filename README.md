@@ -1,6 +1,10 @@
 # Naadi — the civic pulse of India
 
-Make local governance performance **visible, measurable and consequential** — one ward at a time.
+The AP government runs citizen grievances over WhatsApp today. This replaces that with two
+proper apps — **a citizen app and an officials portal** — and keeps a permanent public record
+of who reported what, who fixed it, and who ignored it.
+
+> 👋 **New here, or new to GitHub?** Start with **[GETTING-STARTED.md](GETTING-STARTED.md)**.
 
 > 🔒 **Private repo.** Please don't make it public or share it outside the family — how this project is *framed* affects whether it survives. See `product/steering/horizons.md` §5.
 
@@ -33,6 +37,10 @@ Or serve it: `python3 -m http.server 8080` → <http://localhost:8080>
 
 Branch `feature/<name>` off `develop`. Flow: `feature/*` → `develop` → `review` → `stable`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**First task:** the two week-1 spikes in `MLP.md` — (a) Anon Aadhaar proving time on cheap Android hardware, (b) the offline-verification legal question. **Everything else is gated on those two answers**, so don't start building screens before they're settled.
+**Phase 1 — the whole job right now: build the screens.** They're already designed; the mockups are the spec. Start in [`engg/frontend/citizen-app/`](engg/frontend/citizen-app/) and read [`engg/README.md`](engg/README.md) first.
+
+Fake all the data. No backend, no login, no uploads. The goal is something you can hold and tap through.
+
+**Phase 2 — later, ignore for now:** real identity (Aadhaar + zero-knowledge proofs), the tamper-evident record, the Go backend. Specced in `product/steering/design/` if you're curious, but starting there will only slow you down.
 
 Questions → Chaitanya.

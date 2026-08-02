@@ -1,5 +1,7 @@
 # Contributing
 
+> First time using git or GitHub? Read **[GETTING-STARTED.md](GETTING-STARTED.md)** instead — it covers account setup, cloning, and what to do when things go wrong. Come back here once you're pushing branches.
+
 ## Branches
 
 | Branch | What it means |

@@ -9,6 +9,10 @@ summary: The cut line in both directions, the build sequence, and the single met
 
 # The MLP
 
+> ⚠️ **Build order deliberately reversed for the first pass (2026-08-02).** This doc sequences the two identity/legal spikes first, which is correct for a funded team that must not build on a broken assumption. For the current solo first pass it is the wrong shape — stalling on Anon Aadhaar circuits in week one kills momentum before anything visible exists.
+>
+> **Phase 1 is the screens, in Flutter, with all data faked** — see [`engg/README.md`](../../../engg/README.md). **Phase 2** is everything below: identity, the ledger, the backend. The spikes are not cancelled, just deferred until there is something to attach them to.
+
 > **Lovable moment:** *"Your report was seen by 847 people. The ward officer responded in 3 days."*
 > Everything in the MLP exists to make that sentence true, verifiable, and repeatable. Everything else is cut.
 
