@@ -1,0 +1,24 @@
+# Naadi tenant concept registry — government feedback-loop venture domain map.
+# Query: query-concepts.sh tenants/naadi --list|--show <id>|--docs <id>|--graph
+version: 1.0
+
+concepts:
+  - id: vision-strategy
+    name: Vision & Strategy
+    summary: "Why naadi exists, the problem, horizons, and strategic direction"
+    aliases: [vision, strategy, problem statement, horizons, mission]
+    edges: []
+
+  - id: product-design
+    name: Product Design
+    summary: "MVP experiment, product-design roadmap, architecture, protection model"
+    aliases: [mvp, roadmap, architecture, protection model, experiment]
+    edges:
+      - { rel: depends-on, to: vision-strategy }
+
+  - id: landscape
+    name: Landscape & Data
+    summary: "Landscape analysis, data strategy, affinidi integration, open questions, research"
+    aliases: [landscape, competition, data strategy, affinidi, open questions]
+    edges:
+      - { rel: interacts-with, to: product-design }

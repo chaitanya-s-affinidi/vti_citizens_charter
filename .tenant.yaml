@@ -1,0 +1,12 @@
+# Tenant marker + config for refactor-tenant-directory / resolve-tenant.sh
+name: naadi
+steering:
+  - path: product/steering
+    split: false           # flat knowledge vault, no lifecycle
+subprojects:               # navigation map for route-a-task step 3
+  steering: { path: product/steering, about: "vision, strategy, architecture, protection model, research" }
+  design:   { path: product/steering/design, about: "product spec — feature set, flows, domain model, tech blocks, MLP" }
+  mockups:  { path: product/mockups, about: "clickable HTML mockups of citizen/official/public surfaces" }
+okf:
+  include:
+    - product/steering
