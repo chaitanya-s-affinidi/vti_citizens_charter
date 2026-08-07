@@ -6,7 +6,7 @@ of who reported what, who fixed it, and who ignored it.
 
 > 👋 **New here, or new to GitHub?** Start with **[GETTING-STARTED.md](GETTING-STARTED.md)**.
 
-> 🔒 **Private repo.** Please don't make it public or share it outside the family — how this project is *framed* affects whether it survives. See `product/steering/horizons.md` §5.
+> 🌐 **Public repo — but framing matters.** How this project is *framed* affects whether it survives. Before writing or posting about it anywhere, read `product/steering/horizons.md` §5.
 
 ## 1. See it first
 
@@ -14,7 +14,7 @@ Everything starts from **`index.html`** — pitch deck on the left, product mock
 
 > ⚠️ Clicking an `.html` file *on github.com* shows you the source code, not the page. GitHub never renders HTML from a repo. Use either option below instead.
 
-**Option A — in your browser, nothing to install.** On the repo page: **`< > Code` → `Codespaces` → `Create codespace on develop`**. It boots, starts a web server automatically, and pops open the preview. The forwarded port is private — only you, as a collaborator, can reach it.
+**Option A — in your browser, nothing to install.** On the repo page: **`< > Code` → `Codespaces` → `Create codespace on develop`**. It boots, starts a web server automatically, and pops open the preview. The forwarded port is private — only you can reach it.
 
 **Option B — on your machine.**
 
