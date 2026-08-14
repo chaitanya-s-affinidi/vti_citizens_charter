@@ -10,6 +10,7 @@
 | **LocalCircles** | Citizen polls | No data backbone, no official integration |
 | **Janaagraha (I Change My City)** | Civic participation | Too NGO-coded, limited tech sophistication |
 | **IPaidABribe.com** | Anonymous corruption reporting | Adversarial framing, no resolution pathway |
+| **Mana Mitra (AP)** | WhatsApp governance — personal government services at citizens' fingertips | Not a failure — a *complement*. Serves **individual** needs (certificates, bills, personal requests); has no concept of a shared asset, of N residents caring about the same thing, or of an electoral consequence. Naadi is the **public-commons layer beside it** ([design/USER-STORIES.md](design/USER-STORIES.md) §0), not a competitor — and the pairing is the pitch to a state that already believes in WhatsApp-first delivery. |
 
 ---
 

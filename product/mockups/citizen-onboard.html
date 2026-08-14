@@ -1,40 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Naadi · Verify once</title><link rel="stylesheet" href="naadi.css"></head><body>
-<div class="mock-bar"><span class="crumb">Citizen · 1/5</span><a href="index.html">Index</a><a class="next" href="citizen-report.html">Next: Report →</a></div>
-<div class="stage"><div class="phone"><div class="screen">
-  <div class="statusbar"><span>21:47</span><span>▮▮▮ 5G</span></div>
-  <div class="appbar"><span class="logo">na<b>a</b>di</span><span class="ctx">Ward 12 · Indore</span></div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naadi · Verify & declare your area</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link rel="stylesheet" href="naadi.css"></head>
+<body class="citizen">
+<div class="mock-bar"><b>Citizen · 1/6</b><span class="sp"></span>
+  <a href="index.html">Index</a><a href="citizen-report.html">Next: Report →</a></div>
+<div class="stage"><div class="phone">
+  <div class="statusbar"><span>21:49</span><span>5G ▦</span></div>
+  <div class="appbar"><span class="brand">Naadi <small>नाडी</small></span><span class="sp"></span>
+    <button class="iconbtn"><span class="ms">help</span></button></div>
+
   <div class="pad grow">
-    <h1 class="pg">Verify once.<br>Report forever.</h1>
-    <p class="sub" style="margin-top:10px">To submit, prove once that you're a real resident — <strong style="color:var(--paper)">without telling us who you are.</strong> Takes about 2 minutes. Never again after that.</p>
+    <div class="note privacy"><span class="ms s16">verified_user</span>
+      <span><b>Your Aadhaar details never leave this phone.</b> Naadi receives only a
+      mathematical proof that a real, unique resident submitted this — not who.</span></div>
 
-    <div class="card hi" style="margin-top:18px">
-      <div style="font-size:13px;font-weight:650;margin-bottom:6px">🔒 Your Aadhaar never leaves this phone</div>
-      <p class="sub" style="font-size:12px">Naadi receives only a mathematical proof that a genuine, unique resident submitted — not your name, number, or address. Not now, not ever.</p>
-    </div>
+    <h2 class="sec">Step 1 · Verify once (~2 min)</h2>
+    <div class="card action row"><span class="ms">qr_code_scanner</span>
+      <div><div style="font-weight:600;font-size:14px">Scan your Aadhaar card QR</div>
+      <div class="body2">Use the camera on the letter or PVC card</div></div>
+      <span class="sp"></span><span class="ms">chevron_right</span></div>
+    <div class="card action row"><span class="ms">picture_as_pdf</span>
+      <div><div style="font-weight:600;font-size:14px">Upload e-Aadhaar PDF</div>
+      <div class="body2">Parsed locally, password stays on device</div></div>
+      <span class="sp"></span><span class="ms">chevron_right</span></div>
 
-    <h2 class="sec">Choose one</h2>
-    <a class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit" href="citizen-report.html">
-      <div class="thumb">📷</div>
-      <div><div style="font-size:14px;font-weight:650">Scan the QR on your Aadhaar card</div>
-      <div class="sub" style="font-size:12px">The square code on your card or letter</div></div>
-    </a>
-    <a class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit" href="citizen-report.html">
-      <div class="thumb">📄</div>
-      <div><div style="font-size:14px;font-weight:650">Upload e-Aadhaar PDF</div>
-      <div class="sub" style="font-size:12px">From uidai.gov.in · read on this phone only</div></div>
-    </a>
-    <a class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit" href="citizen-report.html">
-      <div class="thumb">📱</div>
-      <div><div style="font-size:14px;font-weight:650">Show QR from mAadhaar app</div>
-      <div class="sub" style="font-size:12px">Scan it from another device</div></div>
-    </a>
+    <div class="row" style="gap:8px"><span class="chip ok"><span class="ms s16">check</span>
+      Verified · credential saved on this phone</span></div>
 
-    <div class="note">Verification uses the government's own digital signature on your Aadhaar QR, checked mathematically on this phone (zero-knowledge proof). Naadi is not affiliated with UIDAI. You can browse everything without verifying — this is only needed to submit.</div>
+    <h2 class="sec">Step 2 · Declare your area</h2>
+    <div class="card"><div class="body2">Pick the area you live in or care most about.
+      <b>One area per person.</b> You can change it every three months. No address proof
+      is asked — your voice counts where you say you belong.</div></div>
+    <div class="field"><label>Search locality</label>
+      <div class="input row"><span class="ms s16">search</span>
+        <span style="color:var(--on-surface-variant)">MG Road, Indore…</span></div></div>
+    <div class="row" style="flex-wrap:wrap;gap:8px">
+      <span class="chip sel"><span class="ms s16">location_on</span>MG Road · Ward 12</span>
+      <span class="chip">Palasia · Ward 11</span>
+      <span class="chip">Rajwada · Ward 6</span></div>
+    <div class="note"><span class="ms s16">lock_clock</span>
+      <span>Your area unlocks for change on <b>1 Oct 2026</b> (quarterly).</span></div>
   </div>
-  <div class="tabbar">
-    <a href="public-ward.html"><span class="ico">⌂</span>WARD</a>
-    <a class="on" href="citizen-report.html"><span class="ico">✚</span>REPORT</a>
-    <a href="citizen-myreports.html"><span class="ico">▤</span>MINE</a>
-  </div>
-</div></div></div></body></html>
+
+  <div class="pad"><button class="btn full"><span class="ms s16">how_to_reg</span>
+    Join MG Road · Ward 12</button></div>
+</div></div>
+</body></html>

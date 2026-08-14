@@ -12,9 +12,10 @@ documents:
     status: unknown
     summary: "Naadi (नाडी / நாடி)"
   - file: affinidi-integration.md
-    type: unknown
-    status: unknown
-    summary: "Affinidi Integration"
+    type: design
+    status: draft
+    tags: ["affinidi","vti","trust-tasks","zkp","integration","dependency-policy","identity"]
+    summary: "Corrects the 2026-05 aspirational mapping after reading the repos at source. Affinidi's value to Naadi is standards, voc"
   - file: architecture.md
     type: architecture
     status: unknown
@@ -59,16 +60,21 @@ documents:
     type: unknown
     status: unknown
     summary: "Naadi Vision"
+  - file: wedge.md
+    type: strategy
+    status: draft
+    tags: ["wedge","gtm","strategy","adoption","icp","elected-representative","councillor","citizen","identity","sequencing","non-partisanship"]
+    summary: "Two ICPs, not three — the elected representative and the citizen. The wedge is the representative, because their job is "
 
 subdirectories:
   - path: ./design/
     type: unknown
-    doc-count: 5
+    doc-count: 7
   - path: ./research/
     type: research-topic
-    doc-count: 6
+    doc-count: 8
 
 metadata:
-  total-files: 13
-  last-updated: 2026-08-02
+  total-files: 14
+  last-updated: 2026-08-14
   generated-by: refactor-tenant-directory

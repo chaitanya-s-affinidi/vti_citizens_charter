@@ -7,6 +7,11 @@ directory:
   type: research-topic
 
 documents:
+  - file: affinidi-zkp-stack-assessment.md
+    type: research
+    status: draft
+    tags: ["zkp","affinidi","cryptography","anonymity","unlinkability","groth16","bbs","identity","due-diligence"]
+    summary: "Source-level assessment of affinidi-zkp-crypto-rs and affinidi-vc-zkp-dart. The repos ship EdDSA/Poseidon primitives and"
   - file: candidate-selection-economics.md
     type: research
     status: unknown
@@ -32,10 +37,15 @@ documents:
     type: research
     status: unknown
     summary: "Trust Tasks & SEDI (Utah) — Relevance to Naadi"
+  - file: verifiable-trust-infrastructure.md
+    type: research
+    status: draft
+    tags: ["vti","openvtc","trust-tasks","toip","affinidi","did","verifiable-credentials","signing-service","key-custody","identity","due-diligence"]
+    summary: "Source-level read of OpenVTC/verifiable-trust-infrastructure, OpenVTC/openvtc and trustoverip/dtgwg-trust-tasks-tf. VTI "
 
 subdirectories: []
 
 metadata:
-  total-files: 6
-  last-updated: 2026-08-02
+  total-files: 8
+  last-updated: 2026-08-14
   generated-by: refactor-tenant-directory
