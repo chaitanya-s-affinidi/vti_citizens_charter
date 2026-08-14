@@ -1,0 +1,25 @@
+{
+  "name": "Naadi preview",
+  "image": "mcr.microsoft.com/devcontainers/universal:2-linux",
+
+  // Serve the repo so the pitch deck and mockups render as real web pages.
+  // Runs in the background; the forwarded port opens automatically.
+  "postAttachCommand": {
+    "preview": "python3 -m http.server 8080"
+  },
+
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Naadi — start here",
+      "onAutoForward": "openPreview",
+      "visibility": "private"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.live-server"]
+    }
+  }
+}

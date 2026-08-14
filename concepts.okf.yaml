@@ -1,0 +1,99 @@
+# Naadi tenant concept registry — government feedback-loop venture domain map.
+# Query: query-concepts.sh tenants/naadi --list|--show <id>|--docs <id>|--graph
+version: 1.0
+
+concepts:
+  - id: vision-strategy
+    name: Vision & Strategy
+    summary: "Why naadi exists, the problem, horizons, and strategic direction"
+    aliases: [vision, strategy, problem statement, horizons, mission]
+    edges: []
+
+  - id: product-design
+    name: Product Design
+    summary: "MVP experiment, product-design roadmap, architecture, protection model"
+    aliases: [mvp, roadmap, architecture, protection model, experiment]
+    edges:
+      - { rel: depends-on, to: vision-strategy }
+
+  - id: landscape
+    name: Landscape & Data
+    summary: "Landscape analysis, data strategy, open questions, research"
+    aliases: [landscape, competition, data strategy, open questions]
+    edges:
+      - { rel: interacts-with, to: product-design }
+
+  - id: identity
+    name: Identity & Cryptography
+    summary: >-
+      How citizens and officials are identified. The asymmetric split: Anon Aadhaar ZK proofs
+      client-side for citizens (unlinkable non-identity), VTI/VTA hosted signing plus did:webvh
+      for officials (durable attributable identity). Trust anchor and signer must never be the
+      same party.
+    aliases: [zkp, anon aadhaar, did, verifiable credentials, vc, anonymity, unlinkability,
+              key custody, nullifier, bbs, selective disclosure, wallet, signing service]
+    edges:
+      - { rel: depends-on, to: product-design }
+      - { rel: constrains, to: wedge }
+      - { rel: interacts-with, to: verifiable-trust-stack }
+
+  - id: verifiable-trust-stack
+    name: Verifiable Trust Stack (VTI / Trust Tasks / Affinidi)
+    summary: >-
+      The external Affinidi / Trust-Over-IP ecosystem Naadi builds on. VTA signing oracle, VTC
+      community service, Trust Task document vocabulary, did:webvh, BitstringStatusList, DTTE
+      consent. Adopted on the officials' side only; the Affinidi ZKP repos ship no prover and
+      are NOT adopted.
+    aliases: [vti, vta, vtc, openvtc, trust tasks, toip, affinidi, trust registry, trqp,
+              didcomm, did:webvh, dtte, first person network, glenn gore]
+    edges:
+      - { rel: interacts-with, to: identity }
+      - { rel: depends-on, to: landscape }
+
+  - id: wedge
+    name: Market Wedge & Sequencing
+    summary: >-
+      Practical market entry. The elected representative, not the bureaucrat and not yet the
+      citizen: a verifiable performance record substitutes for the Rs 39-69 lakh of
+      name-recognition spend that filters honest people off the ballot. Four staged gates with
+      abort conditions; the record-farming capture risk is the known cost.
+    aliases: [wedge, go to market, gtm, entry point, adoption, sequencing, pilot, stages,
+              first customer, commissioner, councillor, corporator]
+    edges:
+      - { rel: depends-on, to: vision-strategy }
+      - { rel: depends-on, to: icp }
+      - { rel: depends-on, to: identity }
+      - { rel: interacts-with, to: landscape }
+
+  - id: commons-loop
+    name: The Public Commons Loop
+    summary: >-
+      The citizen-side product spine: report public-asset issues (never personal grievances) →
+      confirm → advisory priority ballot in your one self-declared area (quarterly lock,
+      nullifier-bound) → representative commits a signed plan with dates → outcomes rated by
+      residents → representative score derived by public arithmetic → geographic roll-up
+      locality→ward→city→state→country. Complement to personal-service portals like Mana Mitra.
+    aliases: [commons, public property, grievance, priority ballot, voting, vote, area,
+              declared area, plan, gantt, timeline, rating, outcome rating, roll-up,
+              user stories, mana mitra, potholes, garbage]
+    edges:
+      - { rel: depends-on, to: identity }
+      - { rel: depends-on, to: icp }
+      - { rel: interacts-with, to: product-design }
+      - { rel: constrains, to: wedge }
+
+  - id: icp
+    name: ICPs — Who Naadi Is Built For
+    summary: >-
+      Two independent customer profiles and one non-customer user population. ICP-1 the elected
+      representative (no job security, needs public attributable identity, anchored to the SEC
+      election record). ICP-2 the citizen (needs unlinkable non-identity). Appointed officials
+      are users, not customers — secure salaries mean no adoption incentive. Every surface is
+      designed against ICP-1 and ICP-2 only.
+    aliases: [icp, customer profile, persona, user, elected representative, councillor,
+              corporator, mla, bureaucrat, government servant, appointed official, citizen,
+              non-partisanship, service to country]
+    edges:
+      - { rel: constrains, to: wedge }
+      - { rel: constrains, to: identity }
+      - { rel: depends-on, to: vision-strategy }

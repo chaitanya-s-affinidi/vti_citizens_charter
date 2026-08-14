@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naadi — start here</title>
+<style>
+:root{--ink:#0a0f14;--paper:#f4f1ea;--body:#c6d2db;--muted:#8b9aa7;--faint:#5b6b77;
+--line:rgba(255,255,255,.10);--pulse:#3ddc97;--warn:#e8a33d;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1100px 620px at 78% 8%,rgba(61,220,151,.12),transparent 62%),linear-gradient(180deg,#0a0f14,#0d151b);
+color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;
+display:flex;align-items:center;justify-content:center;padding:48px 20px}
+.wrap{width:100%;max-width:880px}
+.deva{font-family:var(--serif);font-size:clamp(38px,6vw,58px);color:var(--pulse);line-height:1}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);letter-spacing:-.025em;line-height:1.05;font-weight:400;margin:.12em 0 .3em}
+.lede{font-size:clamp(14px,1.7vw,18px);line-height:1.55;color:var(--body);max-width:60ch}
+.rule{height:1px;background:var(--line);margin:26px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;padding:20px;
+background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:.16s}
+a.card:hover{border-color:rgba(61,220,151,.5);background:rgba(61,220,151,.09);transform:translateY(-2px)}
+a.card .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--pulse);font-weight:700}
+a.card h2{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.02em;margin:10px 0 7px}
+a.card p{font-size:13px;line-height:1.5;color:var(--muted)}
+a.card .go{display:inline-block;margin-top:12px;font-size:12px;color:var(--pulse);font-weight:650}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px}
+.box h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:9px}
+.box ol{margin-left:16px;font-size:12.5px;line-height:1.75;color:var(--body)}
+.box code{font-family:var(--mono);font-size:11.5px;color:var(--pulse)}
+.box p{font-size:12.5px;line-height:1.6;color:var(--body)}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.6}
+.warnchip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:99px;
+border:1px solid rgba(232,163,61,.45);color:var(--warn);background:rgba(232,163,61,.1)}
+@media(max-width:680px){.cards,.next{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+  <div class="deva">नाडी</div>
+  <h1>Naadi — start here.</h1>
+  <p class="lede">The AP government runs citizen grievances over WhatsApp today. This replaces it with two proper apps — <strong style="color:var(--paper)">a citizen app and an officials portal</strong> — and keeps a permanent public record of who reported what, who fixed it, and who ignored it. Two things to look at, in this order.</p>
+
+  <div class="rule"></div>
+
+  <div class="cards">
+    <a class="card" href="pitch/naadi-pitch.html">
+      <div class="n">First · 5 min</div>
+      <h2>The Pitch</h2>
+      <p>10 slides: the problem, why everything before this failed, the one lever that works, and what we're asking for. Arrow keys or space to advance.</p>
+      <span class="go">Open the deck →</span>
+    </a>
+    <a class="card" href="product/mockups/index.html">
+      <div class="n">Then · 10 min</div>
+      <h2>The Product</h2>
+      <p>12 clickable screens across three surfaces — citizen, public servant, and the public record. Start at the walkthrough and click through in order.</p>
+      <span class="go">Open the mockups →</span>
+    </a>
+  </div>
+
+  <div class="next">
+    <div class="box">
+      <h3>Then read, in this order</h3>
+      <ol>
+        <li><code>product/steering/vision.md</code> + <code>problem.md</code> — what this is, and what it deliberately is <em>not</em></li>
+        <li><code>product/steering/design/MLP.md</code> — what ships first, and the 8-week sequence</li>
+        <li><code>product/steering/design/</code> — feature set, flows, domain model, tech blocks</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>Then start coding</h3>
+      <p>New to GitHub? Read <code>GETTING-STARTED.md</code> first. Then branch <code>feature/&lt;name&gt;</code> off <code>develop</code>.</p>
+      <p style="margin-top:10px"><span class="warnchip">PHASE 1</span><br><span style="display:block;margin-top:8px"><strong style="color:var(--paper)">Build the screens. Nothing else.</strong> They're already designed — the mockups are the spec. Start in <code>engg/frontend/citizen-app/</code>. Fake all the data: no backend, no login, no uploads. Something you can hold and tap through.</span></p>
+      <p style="margin-top:10px;color:var(--faint)">Phase 2 (later): real Aadhaar identity, the tamper-evident record, the Go backend. Ignore it for now.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    🔒 Private project — please don't publish or share outside the family. How this is <em>framed</em> affects whether it survives; see <code>product/steering/horizons.md</code> §5.<br>
+    Mockups use illustrative sample data (Ward 12, Indore) and are a design preview, not a working service. Questions → Chaitanya.
+  </div>
+</div></body></html>
