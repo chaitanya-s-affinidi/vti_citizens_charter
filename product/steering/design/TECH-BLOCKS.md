@@ -48,7 +48,9 @@ Certificate-transparency architecture, **not a blockchain** (per [architecture.m
 | SELF-CLAIMED | Aadhaar **offline eKYC** name-match + device-bound signing key (DID) | "This person controls this profile; actions are signed" |
 | GOVT-ATTESTED | VC issued by the municipality (v2; schema + verification wired now) | "The government attests this person holds this role" |
 
-Affinidi VTI ([affinidi-integration.md](../affinidi-integration.md)) remains the candidate implementation for the VC layer (Vault, issuance, selective disclosure, Trust Task vocabulary: `naadi:report-issue` → `naadi:verify-resolution`). MLP uses plain did:key + JWS signatures; the Trust Task document shapes are adopted so a later Affinidi (or any SSI) swap is a transport change, not a redesign.
+Affinidi VTI ([affinidi-integration.md](../affinidi-integration.md)) remains the candidate implementation for the VC layer (issuance, revocation, Trust Task vocabulary: `naadi:report-issue` → `naadi:verify-resolution`). MLP uses plain did:key + JWS signatures; the Trust Task document shapes are adopted so a later Affinidi (or any SSI) swap is a transport change, not a redesign.
+
+> **Updated 2026-08-14 after reading the repos at source.** VTI is adopted on the **officials' side only** — VTC-issued role credentials, `did:webvh`, BitstringStatusList revocation, DTTE N-of-M consent. Affinidi's *Vault* (hosted holder keys) and its *ZKP repos* are **rejected**: hosted holder keys make the custodian a correlation oracle, and the ZKP repos ship no prover or verifier at all. Citizen identity stays Anon Aadhaar per §1. Full reasoning: [IDENTITY-ARCHITECTURE.md](IDENTITY-ARCHITECTURE.md); evidence: [research/verifiable-trust-infrastructure.md](../research/verifiable-trust-infrastructure.md), [research/affinidi-zkp-stack-assessment.md](../research/affinidi-zkp-stack-assessment.md).
 
 ## 4. Score computation
 

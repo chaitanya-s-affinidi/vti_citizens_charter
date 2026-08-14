@@ -22,20 +22,35 @@ documents:
     status: draft
     tags: ["product","flows","onboarding","zkp","escalation"]
     summary: "The flows that decide whether the product survives its own identity decision — first-run ZK onboarding, the core report→"
+  - file: IDENTITY-ARCHITECTURE.md
+    type: design
+    status: draft
+    tags: ["architecture","identity","zkp","vti","anon-aadhaar","did","trust-tasks","anonymity","key-custody","threat-model"]
+    summary: "The citizen side and the official side of Naadi have opposite identity requirements — two different stacks, one ledger"
   - file: MLP.md
     type: design
     status: draft
     tags: ["product","mlp","scope","pilot"]
     summary: "The cut line in both directions, the build sequence, and the single metric that decides the pilot. The lovable moment is"
+  - file: PHASE-PLAN.md
+    type: design
+    status: draft
+    tags: ["phases","rollout","identity","did-webvh","vtc","attestation","voting","admin-portal","zkp","anonymity"]
+    summary: "Chai's end-to-end phasing of the Naadi build (2026-08-14 dictation). Phase 1 issues identity to everyone (did:webvh inte"
   - file: TECH-BLOCKS.md
     type: design
     status: draft
     tags: ["product","architecture","zkp","anon-aadhaar","merkle","verifiable-credentials","dpdpa"]
     summary: "Concept → building block mapping with honest constraints. Anon Aadhaar for citizen identity, CT-style Merkle log as the "
+  - file: USER-STORIES.md
+    type: design
+    status: draft
+    tags: ["user-stories","citizen","voting","priorities","commons","rating","area","plan","icp","admin","anonymity"]
+    summary: "The citizen-side use case as user stories. Naadi is a grievance-and-priority system for PUBLIC property only — the commo"
 
 subdirectories: []
 
 metadata:
-  total-files: 5
-  last-updated: 2026-08-02
+  total-files: 8
+  last-updated: 2026-08-14
   generated-by: refactor-tenant-directory

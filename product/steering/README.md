@@ -32,8 +32,11 @@ A decentralized civic accountability platform that makes local governance perfor
 | [protection-model.md](protection-model.md) | Threats, mitigations, legal structure |
 | [mvp-experiment.md](mvp-experiment.md) | One ward experiment, candidate cities |
 | [landscape-analysis.md](landscape-analysis.md) | Existing platforms and why they failed |
-| [affinidi-integration.md](affinidi-integration.md) | How Naadi maps to Affinidi's VTI stack |
-| [open-questions.md](open-questions.md) | 8 critical unresolved questions |
+| [wedge.md](wedge.md) | **Market entry — the honest official, four staged gates, abort conditions** |
+| [affinidi-integration.md](affinidi-integration.md) | Corrected assessment of the Affinidi/VTI stack (rewritten 2026-08-14) |
+| [design/IDENTITY-ARCHITECTURE.md](design/IDENTITY-ARCHITECTURE.md) | **The asymmetric split — citizen vs official identity, and why they cannot share a stack** |
+| [design/USER-STORIES.md](design/USER-STORIES.md) | **The public commons loop — citizen & representative user stories: area, ballot, plan, rating** |
+| [open-questions.md](open-questions.md) | 16 critical unresolved questions |
 
 ---
 

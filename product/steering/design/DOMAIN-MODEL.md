@@ -34,8 +34,17 @@ Credential (device-held, citizen side — never a server entity)
   ├── revealed claims    (pincode prefix, age>18 flag; nothing else)
   └── validity window
 
+Area (self-declared locality — the commons-loop unit, added 2026-08-14)
+  ├── belongs to 1 Ward (issues may attach to every area they touch)
+  ├── AreaDeclaration: nullifier ↔ area, 1:1 per epoch (quarterly lock; no residence proof)
+  ├── * PriorityVote     (per nullifier per issue; mutable, never duplicable; advisory)
+  ├── weekly snapshot    (Monday freeze of the ranked list — what plans/ratings refer to)
+  └── * PlanCommitment   (rep-signed: issues + target date; append-only, slips visible)
+        └── 0..1 OutcomeRating window on completion (per nullifier per project)
+
 LedgerEntry (the substrate — every write above IS one)
-  ├── type ∈ {REPORT, CONFIRM, ACK, ASSIGN, RESOLUTION, VERIFY, DISPUTE, CLAIM, CORRECTION}
+  ├── type ∈ {REPORT, CONFIRM, ACK, ASSIGN, RESOLUTION, VERIFY, DISPUTE, CLAIM, CORRECTION,
+  │           AREA_DECLARE, PRIORITY_VOTE, PLAN_COMMIT, OUTCOME_RATING}
   ├── payload hash + media hashes
   ├── author proof (ZK, or servant signature)
   └── inclusion proof against current SignedTreeHead
@@ -52,6 +61,7 @@ LedgerEntry (the substrate — every write above IS one)
 | **PublicServant** | Profile exists from public record (roster provenance stamped). `RoleAssignment` is time-bounded — people transfer; the *person* carries history across roles, the *role* carries the queue. |
 | **PerformanceScore** | A pure function of the ledger, recomputed monthly + on demand: inputs %resolved, median time-to-ack, median time-to-resolve, verified-vs-auto-closed ratio, dispute rate. **Formula is public (P5) and identical for every viewer.** No manual adjustment field exists — there is nothing to bribe. |
 | **Credential** | Device-held only. The server stores *spent nullifiers*, never credentials. Losing the device = re-verify; no recovery flow (no identity to recover). |
+| **Area / PriorityVote / PlanCommitment / OutcomeRating** | Commons-loop entities ([USER-STORIES.md](USER-STORIES.md)). One area per nullifier per epoch; votes and ratings unique per (nullifier, target); commitments signed by the representative and append-only. Votes are **advisory** by construction — no entity grants them allocation power. |
 
 ## The H0 / H1 split (enforced, not conventional)
 

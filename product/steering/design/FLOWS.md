@@ -95,6 +95,24 @@ CITIZEN            LEDGER                    OFFICIAL                 PUBLIC
 - An unclaimed profile still accrues the ward's issue statistics against the *role*. Claiming converts role-statistics into person-signed actions. The worst performer's refusal to claim is itself visible ("profile unclaimed").
 - Mis-attribution guard: public-record profiles show provenance ("compiled from municipal roster, March 2026") and a one-tap correction/report-error path. This is the libel-risk surface — corrections must be fast and logged.
 
+## 3b. Priority ballot & plan loop (added 2026-08-14 — detail in [USER-STORIES.md](USER-STORIES.md))
+
+The commons loop extends §2 with an agenda-setting layer:
+
+```
+report → confirm (continuous dedupe) → rolling PRIORITY VOTE (own declared area only)
+      → Monday snapshot = the week's ranked list
+      → representative COMMITS plan items + target dates (signed; public timeline)
+      → work → resolution (photo, §2) → residents RATE the outcome
+      → derived representative score → geographic roll-up (locality→ward→city→state→country)
+```
+
+Rules that keep it on the right side of the survival line: the vote is **advisory** (a ranked
+mirror, never an allocation); ignored top items **age visibly** instead of auto-escalating; and
+ratings attach to **projects**, with the representative's score derived by public arithmetic —
+never voted directly. Citizens belong to **one self-declared area**, bound to their nullifier and
+changeable quarterly; no residence proof is asked.
+
 ## 4. Amplifier flow (no build, by design)
 
 Journalist/opposition researcher: ward page → issue permalink → ledger verification (P4) → embeds/cites. The permalink and the inclusion proof *are* the amplifier product. Anything more (press dashboards, alerts) waits for v2's open-data export.

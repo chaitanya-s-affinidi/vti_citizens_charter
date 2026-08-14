@@ -212,3 +212,75 @@ If that gate binds, India has an abundance of *challengers* and a scarcity of *v
 - **Does person-attribution open a capture door?** A credential system is farmable — a party can manufacture civic reputations at scale (Q6, arriving through a new entrance). And "helping people become viable challengers" sits far closer to the *threatening* side of [horizons.md](horizons.md) §5's survival line than "helping citizens report potholes." Decide deliberately, not by default.
 
 *Note: campaign-finance, ministerial-pay, and CBDC reform are **retired** as Naadi positions — see [horizons.md](horizons.md) §7. This question is about whether the constraint binds Naadi, not about Naadi campaigning to change it.*
+
+---
+
+## 14. The Attestation Gap — Can a Municipality Game the Score by Withholding Credentials?
+
+> ⚠️ **Narrowed 2026-08-14.** The wedge moved to elected representatives ([wedge.md](wedge.md)),
+> whose trust anchor is the **SEC/ECI published election result** — public, non-discretionary data
+> a municipality cannot withhold, issued by Naadi's neutral trust rather than by the municipality.
+> This question therefore **no longer applies to the primary ICP**. It survives for the
+> appointed-official population below, where the stakes are lower. See
+> [design/IDENTITY-ARCHITECTURE.md](design/IDENTITY-ARCHITECTURE.md) §5.1.
+
+**If the municipality runs its own VTC and decides who gets a GOVT-ATTESTED role credential, can it make bad performers invisible by simply never attesting them?**
+
+[design/IDENTITY-ARCHITECTURE.md](design/IDENTITY-ARCHITECTURE.md) §5 puts official role credentials in a municipality-operated VTC — correct for the wedge ([wedge.md](wedge.md) §3), because it is their staff and their HR problem. But issuance discretion is score discretion: an officer with no credential signs nothing, appears nowhere, and drags no ward average down.
+
+**Mitigation candidate (needs design, not yet decided):** the PUBLIC RECORD badge is derived from roster ingest and is *not* municipality-controlled, so the absence of an attestation is itself a visible fact — "3 of 11 officers in this ward are unattested" becomes a published number. That turns withholding from a hiding move into a signalling move. Whether it survives contact with a determined Commissioner is unproven.
+
+**Sub-questions:**
+- Is a public roster reliably obtainable per pilot city, or is roster ingest itself at the municipality's discretion — in which case the mitigation collapses and the whole three-state badge needs rethinking?
+- Should unattested officers' work be scored against the *department* rather than dropped, so withholding costs rather than saves?
+- Does this interact with Q13's person-attribution decision? A withheld credential is also a withheld career asset — which may make officers, not citizens, the constituency that demands attestation.
+
+---
+
+## 15. Operator Separation — Does Hosting the Official VTA Give a Municipality a Takedown Lever?
+
+**The intended answer is no. It needs to be written into an MoU before Stage 1, not discovered at Stage 2.**
+
+[design/IDENTITY-ARCHITECTURE.md](design/IDENTITY-ARCHITECTURE.md) §3 deliberately splits operators: the municipality runs the officials' VTC/VTA, while the Merkle log and its ≥2 mirrors are run by independent parties (university lab, press org, international NGO). The ratchet — [horizons.md](horizons.md) §6's "single hinge between best and worst case" — depends entirely on that separation holding.
+
+But the municipality is the pilot partner, the likely funder, and the party whose cooperation Stage 1 requires. The pressure to consolidate operations "for simplicity" will be real and will be framed as administrative, not political.
+
+**Sub-questions:**
+- What is the minimum contractual language that makes mirror independence a condition of the pilot rather than a courtesy?
+- If a municipality declines mirror independence, is that a walk-away? [wedge.md](wedge.md) §7 abort condition 1 says yes — is that decision genuinely held, given it may mean no pilot at all?
+- Who are the actual named mirror operators, and has anyone been asked? None are identified anywhere in the vault. This is a concrete, do-able task that gates Stage 1's exit criteria.
+- Does an international NGO mirror create the FCRA exposure [protection-model.md](protection-model.md) works to avoid?
+
+---
+
+## 16. VTI Vendor Risk — What Is the Exit Path?
+
+**Naadi's officials-side design adopts VTI. VTI is ~1,408 of ~1,440 commits from one author, with hard dependencies on Affinidi's own packages.**
+
+See [research/verifiable-trust-infrastructure.md](research/verifiable-trust-infrastructure.md) §9. The code is genuinely good — strong CI, honest design notes, fuzzing, real releases — and the bus factor is 1. Separately, 246 of 290 Trust Task spec versions are `draft` and none has reached `candidate`, so "standards alignment" is alignment with a well-run single-implementer draft.
+
+[design/IDENTITY-ARCHITECTURE.md](design/IDENTITY-ARCHITECTURE.md) §7 requires the officials' identity layer to sit behind an interface whose fallback is plain `did:key` + JWS + a status list — which is what the MLP already uses, so the fallback is the *default* and VTI is the upgrade. That is the right shape, but the interface has not been specified.
+
+**Sub-questions:**
+- What exactly is the interface boundary? Naming it before Stage 2 is cheap; retrofitting it is not.
+- Which VTI features are genuinely hard to replace? DTTE consent is the differentiator and also the most bespoke — is a simpler N-of-M countersign good enough if VTI goes away?
+- Does adopting VTI create a dependency on Affinidi *the company* as well as the codebase (mediator, DID hosting, trust registry are all Affinidi packages)? Self-hosting those is possible but is additional operational burden a small team may not carry.
+- Is there a second implementer of Trust Tasks anywhere? If not, the vocabulary is a de-facto proprietary format with an open licence.
+
+---
+
+## 17. Ballot & Rating Capture — Is Organised Local Opinion a Bug or Just Politics?
+
+**The commons loop ([design/USER-STORIES.md](design/USER-STORIES.md)) adds two new vote-like surfaces — the priority ballot and the outcome rating. Nullifier dedupe stops fake people. It does not stop coordinated real ones.**
+
+A party cadre of genuine, verified residents voting as a bloc is legal, undetectable, and — arguably — simply organised local opinion, which is what politics *is*. The design bounds the damage (advisory ballot; ratings attach to projects; the representative score is derived arithmetic), but three exposures remain:
+
+- **Agenda capture:** a bloc keeps its issues at #1 and rivals' concerns invisible. The advisory framing means no resources are misallocated by Naadi itself, but the *mirror* is distorted — and the mirror is the product.
+- **Rating capture:** coordinated low ratings on a rival representative's completed projects, or high ratings on a friendly one's, feed the derived score directly. Sharper than agenda capture because the score is the electoral asset ([wedge.md](wedge.md) §2) — this is Q13's credential-farming door arriving at the citizen end.
+- **The quarterly area lock excludes the mobile poor** — construction workers, seasonal migrants, anyone whose "area" genuinely changes faster than quarterly. Compounds the FixMyStreet reporting skew already conceded in [design/FLOWS.md](design/FLOWS.md) §5 and the exclusion caveat in Q5. Whatever the answer, the score methodology must disclose it.
+
+**Sub-questions:**
+- Are anomaly patterns (vote timing bursts, rating distributions diverging from confirmation counts) publishable as *data* without Naadi becoming an adjudicator of which opinion is "genuine" — a moderation/capture surface [DOMAIN-MODEL.md](design/DOMAIN-MODEL.md) deliberately refuses?
+- Should outcome ratings be weighted toward nullifiers that also *confirmed or reported* the underlying issue (skin-in-the-game weighting), and does that create its own farmable incentive?
+- Is there a principled floor on area size below which a ballot is too small to be meaningful and too easy to capture (a gated street "area" with 30 residents)?
+- Does the weekly snapshot cadence itself create a brigading rhythm (Sunday-night vote surges), and does that matter if the raw time series is public?
