@@ -84,6 +84,12 @@
   .blk .tag{display:inline-block;font-size:clamp(9.5px,.92vw,11.5px);line-height:1.2;color:var(--pulse);border-color:rgba(61,220,151,.4)}
   .foot{margin-top:clamp(14px,2.2vh,26px);padding-top:clamp(10px,1.6vh,18px);border-top:1px solid var(--line)}
 
+  /* economics slide: chart recedes as the takeaway lands */
+  #econ-chart{transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s ease;transform-origin:center center}
+  #econ-chart.show{transform:scale(.58);opacity:.4}
+  #econ-takeaway{font-family:var(--serif);font-size:clamp(26px,4.2vw,62px);line-height:1.05;letter-spacing:-.02em;color:var(--paper);text-align:center}
+  #econ-takeaway em{font-style:normal;color:var(--hot)}
+
   /* scene svgs */
   .scene{width:100%;height:auto;display:block}
   .scene text{font-family:var(--sans);fill:var(--muted)}
@@ -313,33 +319,35 @@
 <section class="slide" data-act="Problem" data-auto>
   <div class="wrap">
     <h2>The <em>broken system.</em></h2>
-    <div class="st">India already has tools. None of them have credibility.</div>
-    <div class="duo" style="margin-top:clamp(8px,1.6vh,20px);align-items:start">
-      <div class="f">
-        <div class="small" style="color:var(--pulse);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.7em">What already exists</div>
-        <div class="lede" style="font-size:clamp(14px,1.6vw,20px)">Complaint portals, and reps posting their "work" on WhatsApp, X, Facebook, the news.</div>
-        <div class="sub" style="margin-top:.8em">Anybody can post anything. Mostly propaganda. No benchmark to check the work against. No way to verify it is real. No honest feedback from citizens.</div>
+    <div class="st">Three reasons nothing in India actually holds a representative to account.</div>
+    <div class="trio" style="margin-top:clamp(12px,2.4vh,30px);align-items:stretch">
+      <div class="blk f" style="text-align:left;position:relative">
+        <span class="tag" style="position:absolute;top:14px;right:14px">1</span>
+        <div class="small" style="color:var(--pulse);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.6em">The tools have no credibility</div>
+        <div style="font-size:clamp(13px,1.35vw,18px);color:var(--paper);line-height:1.35;margin-bottom:.5em">Complaint portals, and reps posting "I built this" on WhatsApp, X, the news.</div>
+        <span style="display:block;color:var(--muted);font-size:clamp(11px,1.05vw,14px);line-height:1.5">Anybody can post anything. Mostly propaganda. No benchmark, no way to verify, no honest citizen feedback.</span>
       </div>
-      <div class="f">
-        <div class="small" style="color:var(--hot);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.7em">The legal route is near-dead</div>
-        <div class="trio" style="grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px)">
-          <div class="blk">
-            <div class="stat hot"><span class="f-count" data-count="99">0</span></div>
-            <span style="margin-top:.6em">RTI activists murdered using India's own transparency law</span>
-          </div>
-          <div class="blk">
-            <div class="stat hot"><span class="f-count" data-count="2">0</span><span class="dim"> / 193</span></div>
-            <span style="margin-top:.6em">convictions among politicians charged by the ED* in a decade</span>
-          </div>
+      <div class="blk bad f" style="text-align:left;position:relative">
+        <span class="tag hot" style="position:absolute;top:14px;right:14px">2</span>
+        <div class="small" style="color:var(--hot);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.6em">The legal route is near-dead</div>
+        <div style="display:flex;gap:clamp(12px,1.6vw,22px);margin:.2em 0 .5em">
+          <div><div class="stat hot" style="font-size:clamp(30px,3.4vw,50px)"><span class="f-count" data-count="99">0</span></div>
+            <span style="display:block;color:var(--muted);font-size:clamp(10px,1vw,13px);line-height:1.4">RTI activists murdered under India's own transparency law</span></div>
+          <div><div class="stat hot" style="font-size:clamp(30px,3.4vw,50px)"><span class="f-count" data-count="2">0</span><span class="dim" style="font-size:clamp(15px,1.5vw,20px)">/193</span></div>
+            <span style="display:block;color:var(--muted);font-size:clamp(10px,1vw,13px);line-height:1.4">convictions among politicians charged by the ED* in a decade</span></div>
         </div>
-        <div class="small f" style="margin-top:.8em">*Enforcement Directorate — India's financial-crimes agency. Being charged is the punishment; conviction is a rounding error.</div>
+        <span style="display:block;color:var(--muted);font-size:clamp(10px,.95vw,12px);line-height:1.45">*Enforcement Directorate — India's financial-crimes agency. Being charged is the punishment; conviction is a rounding error.</span>
+      </div>
+      <div class="blk warn f" style="text-align:left;position:relative">
+        <span class="tag" style="position:absolute;top:14px;right:14px;color:var(--warn);border-color:rgba(232,163,61,.4)">3</span>
+        <div class="small" style="color:var(--warn);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.6em">The vote is blind</div>
+        <div style="font-size:clamp(13px,1.35vw,18px);color:var(--paper);line-height:1.35;margin-bottom:.5em">Anti-incumbency is abundant — but it can't aim.</div>
+        <span style="display:block;color:var(--muted);font-size:clamp(11px,1.05vw,14px);line-height:1.5"><strong style="color:#c6d2db">Performers are voted out as often as non-performers</strong> — because nobody can tell them apart.</span>
       </div>
     </div>
-    <div class="foot f" style="font-size:clamp(14px,1.5vw,20px);color:#c6d2db">And anti-incumbency is abundant but blind — <strong style="color:var(--paper)">performers are voted out as often as non-performers.</strong></div>
   </div>
   <aside class="notes">
-    <p>Two beats. First, plenty of tools already exist — complaint apps, and reps blasting "I built this road" on WhatsApp and X — but none carry credibility: anybody can post anything, it's mostly propaganda, there's no benchmark and no way to verify. Second, the legal route to hold anyone accountable is effectively dead: ~99 RTI activists murdered; 2 convictions out of 193 politicians charged by the Enforcement Directorate in a decade.</p>
-    <p>ED = Enforcement Directorate (financial-crimes agency), NOT the Election Commission — spell it out. Close on the real insight: the consequence — the vote — exists, but it can't aim, because nobody can tell a performer from a non-performer.</p>
+    <p>Three distinct ideas, revealed one at a time. One: the tools that exist have no credibility — complaint apps and reps blasting "I built this road" on WhatsApp; anybody can post anything, no benchmark, no verification. Two: the legal route is dead — ~99 RTI activists murdered, 2 convictions out of 193 politicians charged by the Enforcement Directorate in a decade (ED = financial-crimes agency, NOT the Election Commission — say it clearly). Three: the vote is blind — plenty of anti-incumbency, but performers get voted out as often as non-performers, because nobody can tell them apart.</p>
   </aside>
 </section>
 
@@ -348,41 +356,44 @@
   <div class="wrap">
     <h2>The economics of <em>local politics.</em></h2>
     <div class="st">What a local ward seat actually costs — against a salary of ₹25,000 a month.</div>
-    <div class="duo" style="align-items:center">
-      <svg class="scene" viewBox="0 0 460 310" style="max-height:42vh">
-        <line x1="30" y1="270" x2="440" y2="270" stroke="var(--line)" stroke-width="1"/>
-        <g class="f">
-          <rect x="80" y="230" width="90" height="40" rx="4" fill="rgba(139,154,167,.25)" stroke="var(--muted)"/>
-          <text class="lblB" x="125" y="218" text-anchor="middle">₹0.5–1M</text>
-          <text class="lbl" x="125" y="294" text-anchor="middle">legal spend cap</text>
-        </g>
-        <g class="f">
-          <rect x="270" y="50" width="90" height="220" rx="4" fill="rgba(232,163,61,.18)" stroke="var(--warn)"/>
-          <text class="lblB" x="315" y="38" text-anchor="middle" fill="var(--warn)">₹3.9–6.9M</text>
-          <text class="lbl" x="315" y="294" text-anchor="middle">actual spend</text>
-        </g>
-        <g class="ghost" id="spendband">
-          <rect x="270" y="50" width="90" height="106" rx="4" fill="rgba(229,87,63,.3)" stroke="var(--hot)"/>
-        </g>
-      </svg>
-      <div>
-        <div class="f" data-reveal="#spendband">
-          <div class="stat hot" style="margin-bottom:.15em">48% <span class="dim">invisible</span></div>
-          <div style="display:flex;gap:16px;color:var(--hot);font-size:clamp(20px,2.2vw,30px);margin-top:.5em">
-            <svg class="ic"><use href="#i-cash"/></svg>
-            <svg class="ic"><use href="#i-gift"/></svg>
-            <svg class="ic"><use href="#i-flame"/></svg>
-            <span class="small" style="align-self:center;color:var(--muted)">cash · liquor · gifts</span>
+    <div id="econ-chart">
+      <div class="duo" style="align-items:center;margin-top:clamp(6px,1.4vh,18px)">
+        <svg class="scene" viewBox="0 0 460 310" style="max-height:36vh">
+          <line x1="30" y1="270" x2="440" y2="270" stroke="var(--line)" stroke-width="1"/>
+          <g>
+            <rect x="80" y="230" width="90" height="40" rx="4" fill="rgba(139,154,167,.25)" stroke="var(--muted)"/>
+            <text class="lblB" x="125" y="218" text-anchor="middle">₹0.5–1M</text>
+            <text class="lbl" x="125" y="294" text-anchor="middle">legal spend cap</text>
+          </g>
+          <g>
+            <rect x="270" y="50" width="90" height="220" rx="4" fill="rgba(232,163,61,.18)" stroke="var(--warn)"/>
+            <text class="lblB" x="315" y="38" text-anchor="middle" fill="var(--warn)">₹3.9–6.9M</text>
+            <text class="lbl" x="315" y="294" text-anchor="middle">actual spend</text>
+          </g>
+          <g class="ghost" id="spendband">
+            <rect x="270" y="50" width="90" height="106" rx="4" fill="rgba(229,87,63,.3)" stroke="var(--hot)"/>
+          </g>
+        </svg>
+        <div>
+          <div class="f" data-reveal="#spendband">
+            <div class="stat hot" style="margin-bottom:.15em">48% <span class="dim">invisible</span></div>
+            <div style="display:flex;gap:16px;color:var(--hot);font-size:clamp(20px,2.2vw,30px);margin-top:.5em">
+              <svg class="ic"><use href="#i-cash"/></svg>
+              <svg class="ic"><use href="#i-gift"/></svg>
+              <svg class="ic"><use href="#i-flame"/></svg>
+              <span class="small" style="align-self:center;color:var(--muted)">cash · liquor · gifts</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="foot f" style="font-size:clamp(14px,1.5vw,20px);color:#c6d2db">The only way to win is to spend — so the system selects for <strong style="color:var(--paper)">corrupt people, not good ones.</strong></div>
+    <div class="f" data-reveal="#econ-chart" style="margin-top:clamp(10px,2vh,26px)">
+      <div id="econ-takeaway">The only way to win is to spend.<br>So the system selects for <em>corrupt people — not good ones.</em></div>
+    </div>
   </div>
   <aside class="notes">
-    <p>Legal cap first (₹0.5–1M), then actual spend towering over it (₹3.9–6.9M), then the highlight — ~48% invisible: cash, liquor, gifts.</p>
-    <p>FLAG for Chai: confirm exactly which office this ₹3.9–6.9M is for. Existing research notes attribute it to a Maharashtra corporator ward seat (large corporation). Say the office out loud so the number is defensible.</p>
-    <p>The gap between a ₹25k/month honorarium and a multi-million-rupee seat is the engine of corruption: good people can't afford to win, so the system selects for people who treat the seat as a business.</p>
+    <p>Numbers first: the bars are on screen the moment you land — legal cap ₹0.5–1M dwarfed by actual spend ₹3.9–6.9M. Click once: ~48% invisible (cash, liquor, gifts). Click again: the chart recedes and the real point takes the whole screen — <strong>the system selects for corrupt people, not good ones.</strong> That shrink-then-reveal is deliberate; let the takeaway land in silence.</p>
+    <p>FLAG for Chai: confirm exactly which office this ₹3.9–6.9M is for. Research notes attribute it to a Maharashtra corporator ward seat (large corporation). Say the office out loud so the number is defensible.</p>
   </aside>
 </section>
 
@@ -480,8 +491,8 @@
     <div class="st">One identity. Report anything on the commons.</div>
   </div>
   <div class="shots">
-    <div class="shot"><div class="cap">Verify with Aadhaar · one person, one identity</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/citizen-onboard.html" loading="lazy"></iframe></div></div>
-    <div class="shot"><div class="cap">Report a commons issue</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/citizen-report.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Verify with Aadhaar · one person, one identity</div><div class="bezel phone-f" style="--s:.84"><iframe src="../product/mockups/hackathon/citizen-onboard.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Report a commons issue</div><div class="bezel phone-f" style="--s:.84"><iframe src="../product/mockups/hackathon/citizen-report.html" loading="lazy"></iframe></div></div>
   </div>
   <aside class="notes">
     <p>Left: verify once against Aadhaar — one person, one identity, one area. Right: report a public-asset issue, photo plus location, public or anonymous on every report. Personal grievances are out of scope by design.</p>
@@ -495,8 +506,8 @@
     <div class="st">What your area wants — and who is delivering.</div>
   </div>
   <div class="shots">
-    <div class="shot"><div class="cap">Issues in your area · ranked by votes</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/citizen-area.html" loading="lazy"></iframe></div></div>
-    <div class="shot"><div class="cap">Changemakers in your area · Goodwill score</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/changemakers.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Issues in your area · ranked by votes</div><div class="bezel phone-f" style="--s:.84"><iframe src="../product/mockups/hackathon/citizen-area.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Changemakers in your area · Goodwill score</div><div class="bezel phone-f" style="--s:.84"><iframe src="../product/mockups/hackathon/changemakers.html" loading="lazy"></iframe></div></div>
   </div>
   <aside class="notes">
     <p>Left: the area's issues, ranked purely by votes — priority is set by residents, not by opinion. There is deliberately no personal "my priorities" screen; the ranking is the priority.</p>
@@ -511,8 +522,8 @@
     <div class="st">The area's asks become a signed plan.</div>
   </div>
   <div class="shots">
-    <div class="shot"><div class="cap">What the area asked for</div><div class="bezel desk-f" style="--s:.42"><iframe src="../product/mockups/hackathon/changemaker-dashboard.html" loading="lazy"></iframe></div></div>
-    <div class="shot"><div class="cap">My committed plan</div><div class="bezel desk-f" style="--s:.42"><iframe src="../product/mockups/hackathon/changemaker-plan.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">What the area asked for</div><div class="bezel desk-f" style="--s:.46"><iframe src="../product/mockups/hackathon/changemaker-dashboard.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">My committed plan</div><div class="bezel desk-f" style="--s:.46"><iframe src="../product/mockups/hackathon/changemaker-plan.html" loading="lazy"></iframe></div></div>
   </div>
   <aside class="notes">
     <p>"Changemaker", not "representative" — this surface is for anyone doing the work, incumbent or challenger. Left: what the area asked for, ranked. Right: signed commitments with dates. Framed as a carrot — show good work — not a stick that shames incumbents into killing the app.</p>
@@ -526,7 +537,7 @@
     <div class="st">My Goodwill — a record that replaces a campaign.</div>
   </div>
   <div class="shots">
-    <div class="shot"><div class="cap">My Goodwill · 0–1000 · recomputable by anyone</div><div class="bezel desk-f" style="--s:.52"><iframe src="../product/mockups/hackathon/changemaker-record.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">My Goodwill · 0–1000 · recomputable by anyone</div><div class="bezel desk-f" style="--s:.66"><iframe src="../product/mockups/hackathon/changemaker-record.html" loading="lazy"></iframe></div></div>
   </div>
   <aside class="notes">
     <p>The Goodwill score, 0–1000. Earned from work delivered, weighted by effort size (big / medium / small) and by citizen ratings; recent work counts more; people in power carry a handicap. Every input is public and recomputable — nothing to buy, nothing to edit. This screen is the substitute for a multi-million-rupee campaign.</p>
@@ -537,10 +548,10 @@
 <section class="slide flow" data-act="Screens">
   <div class="wrap flowhead">
     <h2>Administrator · <em>portal.</em></h2>
-    <div class="st">One issuing authority. Reps and contestants. No gatekeeping.</div>
+    <div class="st">One issuing authority. Every changemaker in one registry. No gatekeeping.</div>
   </div>
   <div class="shots">
-    <div class="shot"><div class="cap">Registration &amp; identity operations</div><div class="bezel desk-f" style="--s:.52"><iframe src="../product/mockups/hackathon/admin.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Registration &amp; identity operations</div><div class="bezel desk-f" style="--s:.66"><iframe src="../product/mockups/hackathon/admin.html" loading="lazy"></iframe></div></div>
   </div>
   <aside class="notes">
     <p>A single issuing authority registers two kinds of people: elected representatives (matched against the election record) and contestants — challengers, independents, NGOs, organizers. No department-staff accounts — they aren't stakeholders in the loop. Every admin action is itself a signed ledger entry; the portal can never hide, edit or reweight content.</p>
@@ -571,7 +582,7 @@
       <div class="blk hi f">
         <svg class="ic"><use href="#i-idcard"/></svg>
         <b>Public vs private record</b>
-        <span>only the election-commission public identity is shown; reps explicitly opt in to what's public</span>
+        <span>only the Election Commission public identity is shown &mdash; a representative's personal data (PII) is protected</span>
       </div>
       <div class="blk bad f">
         <svg class="ic"><use href="#i-scale"/></svg>
@@ -684,25 +695,61 @@
   </aside>
 </section>
 
-<!-- ═══════════ 16 · THINK TANK + REVENUE ═══════════ -->
-<section class="slide" data-act="Go to market">
+<!-- ═══════════ 16 · WHAT A THINK TANK IS (EXAMPLES) ═══════════ -->
+<section class="slide" data-act="Go to market" data-auto>
   <div class="wrap">
-    <h2>Think tanks — and the <em>Affinidi</em> revenue path.</h2>
-    <div class="st">The public good has a business behind it.</div>
-    <div class="duo" style="margin-top:clamp(10px,2vh,24px);align-items:start">
+    <h2>What a <em>think tank</em> is.</h2>
+    <div class="st">Credible institutions that lend legitimacy Naadi can't manufacture — and open the doors to government.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,20px);margin-top:clamp(8px,1.6vh,20px)">
       <div class="blk f" style="text-align:left">
-        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.5em"><svg class="ic" style="font-size:clamp(26px,2.8vw,40px);color:var(--pulse)"><use href="#i-search"/></svg><b style="margin:0;font-size:clamp(15px,1.6vw,21px)">What a think tank is</b></div>
-        <span style="display:block;color:var(--muted);font-size:clamp(12px,1.1vw,15px);line-height:1.55">An umbrella for the credible institutions that issue public-good research and records — universities, policy institutes, civic-tech groups, press. They lend legitimacy Naadi can't manufacture, and they open the doors to government.</span>
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.35em"><svg class="ic" style="font-size:clamp(22px,2.2vw,32px);color:var(--pulse)"><use href="#i-search"/></svg><b style="margin:0;font-size:clamp(14px,1.4vw,19px)">Universities &amp; research labs</b></div>
+        <span style="display:block;color:var(--muted);font-size:clamp(11px,1.05vw,14px);line-height:1.5">J-PAL (MIT) turned field experiments into anti-poverty policy in 90+ countries; Indian research bodies feed evidence into welfare schemes.</span>
+      </div>
+      <div class="blk f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.35em"><svg class="ic" style="font-size:clamp(22px,2.2vw,32px);color:var(--pulse)"><use href="#i-ledger"/></svg><b style="margin:0;font-size:clamp(14px,1.4vw,19px)">Policy institutes</b></div>
+        <span style="display:block;color:var(--muted);font-size:clamp(11px,1.05vw,14px);line-height:1.5">Vidhi Centre for Legal Policy drafts real Indian legislation; abroad, Brookings and the Tony Blair Institute shape digital-government policy.</span>
       </div>
       <div class="blk hi f" style="text-align:left">
-        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.5em"><svg class="ic" style="font-size:clamp(26px,2.8vw,40px);color:var(--pulse)"><use href="#i-cash"/></svg><b style="margin:0;font-size:clamp(15px,1.6vw,21px)">How Affinidi earns</b></div>
-        <span style="display:block;color:var(--muted);font-size:clamp(12px,1.1vw,15px);line-height:1.55"><strong style="color:#c6d2db">Grants</strong> through think-tank partnerships fund the public-good build. <strong style="color:#c6d2db">Systems-integrator consulting</strong> — Affinidi joins RFQs as the trust-infrastructure partner, earning on delivery and identity plumbing.</span>
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.35em"><svg class="ic" style="font-size:clamp(22px,2.2vw,32px);color:var(--pulse)"><use href="#i-layers"/></svg><b style="margin:0;font-size:clamp(14px,1.4vw,19px)">Civic-tech &amp; digital public goods</b></div>
+        <span style="display:block;color:var(--muted);font-size:clamp(11px,1.05vw,14px);line-height:1.5">iSPIRT + NPCI built UPI; NeGD built DigiLocker; Estonia's X-Road and Ukraine's Diia show the same model working abroad.</span>
+      </div>
+      <div class="blk f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.35em"><svg class="ic" style="font-size:clamp(22px,2.2vw,32px);color:var(--pulse)"><use href="#i-megaphone"/></svg><b style="margin:0;font-size:clamp(14px,1.4vw,19px)">Investigative press</b></div>
+        <span style="display:block;color:var(--muted);font-size:clamp(11px,1.05vw,14px);line-height:1.5">ICIJ's Panama Papers forced policy change across dozens of countries; India's investigative media has unseated corrupt local regimes.</span>
       </div>
     </div>
-    <div class="foot small f">Naadi runs on the <strong style="color:#c6d2db">Affinidi verifiable-trust stack</strong> — the same rails become a repeatable product for other civic and identity deployments.</div>
   </div>
   <aside class="notes">
-    <p>Define "think tank" plainly — the umbrella of credible research and record-issuing bodies (universities, policy institutes, civic-tech, press) that lend legitimacy and open government doors. Then the money: grants via those partnerships fund the public-good build, and Affinidi earns as the trust-infrastructure partner in SI consulting and RFQs. Naadi runs on Affinidi's verifiable-trust rails, which become a repeatable product beyond this one deployment.</p>
+    <p>Make "think tank" concrete with named examples per category. Universities and labs — J-PAL at MIT, field trials into policy in 90+ countries. Policy institutes — Vidhi (India) actually drafts laws; Brookings and the Tony Blair Institute abroad. Civic-tech and digital public goods — iSPIRT and NPCI behind UPI, NeGD behind DigiLocker, Estonia's X-Road, Ukraine's Diia. Investigative press — ICIJ's Panama Papers moved global policy. These are the partners who lend Naadi legitimacy and open government doors.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 17 · AFFINIDI REVENUE PATH ═══════════ -->
+<section class="slide" data-act="Go to market">
+  <div class="wrap">
+    <h2>The <em>Affinidi</em> revenue path.</h2>
+    <div class="st">The public good has a real business behind it.</div>
+    <div class="trio" style="margin-top:clamp(10px,2vh,24px)">
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-gift"/></svg>
+        <b>Grants</b>
+        <span>through think-tank partnerships — funding the public-good build</span>
+      </div>
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-cash"/></svg>
+        <b>SI &amp; RFQ consulting</b>
+        <span>Affinidi joins tenders as the trust-infrastructure partner, earning on delivery and identity plumbing</span>
+      </div>
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-layers"/></svg>
+        <b>Reusable trust rails</b>
+        <span>the Affinidi verifiable-trust stack becomes a repeatable product for other civic &amp; identity deployments</span>
+      </div>
+    </div>
+    <div class="foot small f">Naadi is the flagship deployment — <strong style="color:#c6d2db">the same rails resell everywhere else.</strong></div>
+  </div>
+  <aside class="notes">
+    <p>Three revenue lines. Grants via think-tank partnerships fund the public-good build. SI and RFQ consulting — Affinidi is the trust-infrastructure partner on government tenders. And the reusable rails: the verifiable-trust stack Naadi runs on is a repeatable product for other civic and identity deployments. Naadi is the flagship; the rails resell everywhere.</p>
   </aside>
 </section>
 
@@ -826,7 +873,7 @@
 <div class="hint">P · presenter view</div>
 <div class="nav">
   <button id="prev" aria-label="Previous slide">←</button>
-  <span><b id="cur">1</b> / <span id="tot">20</span></span>
+  <span><b id="cur">1</b> / <span id="tot">21</span></span>
   <button id="next" aria-label="Next slide">→</button>
 </div>
 <div class="bar"><i id="prog"></i></div>

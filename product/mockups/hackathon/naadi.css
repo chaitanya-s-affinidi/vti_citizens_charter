@@ -7,6 +7,14 @@
    Mock chrome (.mock-bar, .phone, .desk) is prototype-only, not product UI.
    ============================================================ */
 
+/* ---------- self-hosted icon font (no external dependency) ---------- */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  src: url(fonts/material-symbols-outlined.woff2) format('woff2');
+}
+
 /* ---------- palettes ---------- */
 body.citizen {
   /* softened warm crimson — deliberately not flag-red */
