@@ -20,6 +20,11 @@ documents:
     type: research
     status: unknown
     summary: "CDPI (India) — Government Engagement Context"
+  - file: credential-and-vouching-constraint.md
+    type: research
+    status: draft
+    tags: ["credential","vouching","sybil-resistance","charisma","reputation","verifiable-credentials","challenger","ward-altitude","platform-capture","strategy"]
+    summary: "Tests whether a person with no political brand can build a portable, community-verified record of civic work that substitutes for money and celebrity. Credential idea survives (AAP precedent). Revised 2026-08-21: Naadi rides Aadhaar (Anon Aadhaar nullifier), so sybil is solved by construction and locality provable from the registered address; the residual is collusion by real ward-registered people plus the general 'many registered at one address' roll gap. Residence-proven vs self-declared ward is a privacy/inclusion fork. Work cannot beat charisma, only run beside it."
   - file: dpdpa-context.md
     type: context
     status: unknown
@@ -29,10 +34,30 @@ documents:
     status: draft
     tags: ["electoral-system","fptp","proportional-representation","demand-side","ward-altitude","strategy"]
     summary: "Tests the popular claim that first-past-the-post is the root cause of India's political dysfunction, against Naadi's own"
+  - file: inclusivity-and-the-digital-divide.md
+    type: research
+    status: draft
+    tags: ["inclusivity","digital-divide","smartphone-penetration","digital-literacy","offline","assisted-access","csc","pilot-city","ward-altitude","strategy"]
+    summary: "Checks the ~43% smartphone claim (fair; ~45-47% own one) and finds literacy and the urban/rural/gender divide are the harder gaps. India answers with assisted access at scale (534,000 CSCs) and legitimate paper civic channels. Inclusivity is an accuracy requirement (same selection bias as the rating denominator), not a values add-on."
+  - file: rating-legibility-problem.md
+    type: research
+    status: draft
+    tags: ["rating","score","composite-index","goodhart","campbells-law","contestability","denominator","selection-bias","ballot-capture","strategy"]
+    summary: "How to score representatives without a naked ranking, and survive people attacking the system instead of their score. Four independent literatures converge on one design: multi-dimensional absolute profile, hard official-record inputs with a full-population denominator, fact/sentiment segregation, published weights, first-class right-of-reply."
   - file: red-team-feasibility.md
     type: research
     status: unknown
     summary: "Red-Team: Will Naadi Actually Work?"
+  - file: representative-power-map.md
+    type: research
+    status: draft
+    tags: ["powers","corporator","mla","mp","mplads","mla-lads","attribution","ward-altitude","74th-amendment","strategy"]
+    summary: "Maps what each elected tier can decide, fund, and be held responsible for. Load-bearing finding is a scissors: attribution gets cleaner descending tiers (MP to ward) but executive power drains sideways to the state-appointed Commissioner/Collector at every tier. Rate recommendation-and-follow-through, not outcomes the representative did not control."
+  - file: think-tank-thesis.md
+    type: research
+    status: draft
+    tags: ["think-tank","dpi","funding","commercials","monetization","imda","ekstep","ispirt","npci","red-date","philsys","cdpi","co-develop","strategy"]
+    summary: "Fixes a category error in the pitch: most famous DPI wins (UPI, Aadhaar, Singpass) were built by government agencies or bank-owned non-profits, not think tanks; iSPIRT is the only genuine think-tank-like builder. The funding class is the DPI-funder ecosystem (Co-Develop/Rockefeller/Gates/Nilekani/Omidyar) + advisory (CDPI); FCRA sequences foreign money last."
   - file: trust-tasks-sedi.md
     type: research
     status: unknown
@@ -46,6 +71,6 @@ documents:
 subdirectories: []
 
 metadata:
-  total-files: 8
-  last-updated: 2026-08-14
+  total-files: 13
+  last-updated: 2026-08-21
   generated-by: refactor-tenant-directory

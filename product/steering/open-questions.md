@@ -50,6 +50,8 @@ Options:
 - What's the burn rate for MVP?
 - How do you fund without becoming captured by funders?
 
+*Consolidated 2026-08-21 in [research/think-tank-thesis.md](research/think-tank-thesis.md): the funding class is the DPI-funder ecosystem (Co-Develop / Rockefeller / Gates / Nilekani Philanthropies / Omidyar) + advisory bodies (CDPI), not classic think tanks; FCRA (§4) sequences foreign money last, behind domestic philanthropy/CSR and government adoption. "Who pays recurring" stays open.*
+
 ---
 
 ## 4. Legal Structure
@@ -89,6 +91,7 @@ If BJP uses it to attack Congress in one state, Congress will reject it in their
 - How to respond when one party weaponizes it?
 - Can you be seen as equally threatening to everyone?
 - Does FPTP disproportionality raise capture risk in specific states? An opposition holding far fewer seats than votes (AP 2019: TDP 39% of the vote, 13% of the chamber) is both the *hungriest* amplifier and the one most motivated to weaponise the platform. Adoption and capture risk rise together — treat a lopsided chamber as a pilot-city flag. See [research/electoral-system-constraint.md](research/electoral-system-constraint.md) §3.1b.
+- Does a *credential/vouching* layer open a second capture door? Because the citizen stack is Aadhaar-anchored (Anon Aadhaar nullifier), sybil fabrication is solved and locality is provable from the registered address — so a party can no longer *fabricate* civic reputations, only *collude* (organise real, ward-registered cadres to vouch), which is a bounded, real-people-only attack. The residual is that collusion plus the general "many registered at one address" roll gap Naadi inherits but does not create. See [research/credential-and-vouching-constraint.md](research/credential-and-vouching-constraint.md) §3 (revised 2026-08-21). An assisted-intake operator (CSC/VLE) is a third surface — a captured operator is a captured ward. See [research/inclusivity-and-the-digital-divide.md](research/inclusivity-and-the-digital-divide.md) §4/§8.
 
 ---
 
@@ -194,6 +197,8 @@ If that holds municipally, the scarcity Naadi is solving for is not challengers 
 
 ⚠️ *Qualified 2026-08-02 — the "entry costs are prohibitive only at MLA/MP level" premise above is now in doubt. See Q13.*
 
+⚠️ *Second path to the same ceiling, added 2026-08-21 — [research/representative-power-map.md](research/representative-power-map.md) §5.3: even where a viable challenger exists, the ward office they win is executively weak (the state-appointed Commissioner holds sanction). A voter who replaces a bad corporator and sees the drain still unfixed learns that changing the representative changes nothing — the Chong et al. cynical-withdrawal risk arriving through the weak-office door, independent of challenger supply.*
+
 ---
 
 ## 13. The Supply-Side Gate — Is a *Viable* Ward Challenger Affordable?
@@ -212,6 +217,8 @@ If that gate binds, India has an abundance of *challengers* and a scarcity of *v
 - **Does person-attribution open a capture door?** A credential system is farmable — a party can manufacture civic reputations at scale (Q6, arriving through a new entrance). And "helping people become viable challengers" sits far closer to the *threatening* side of [horizons.md](horizons.md) §5's survival line than "helping citizens report potholes." Decide deliberately, not by default.
 
 *Note: campaign-finance, ministerial-pay, and CBDC reform are **retired** as Naadi positions — see [horizons.md](horizons.md) §7. This question is about whether the constraint binds Naadi, not about Naadi campaigning to change it.*
+
+⚠️ *Evidence added 2026-08-21 (revised same day) — [research/credential-and-vouching-constraint.md](research/credential-and-vouching-constraint.md) takes up the "can a record substitute for spend for a non-office-holder" sub-question directly. Verdict: the credential idea survives (India Against Corruption → AAP is the domestic proof; W3C VCs + Form-26/MyNeta give it a spine). Because Naadi rides Aadhaar (Anon Aadhaar nullifier), sybil is solved by construction and locality is provable from the registered address, so the residual is collusion by real ward-registered people (bounded) plus the general "many registered at one address" roll gap — not the open sybil surface a first draft assumed. The newcomer still leans on the collusion-exposed vouching input while the incumbent leans on official records (§5), so incumbents start ahead, but Aadhaar guarantees the newcomer's vouchers are real locals, narrowing the leak. Finding E upgraded to "evidenced-and-largely-workable, gated on the residence-proof fork and on holding collusion tolerable."*
 
 ---
 
@@ -272,6 +279,8 @@ See [research/verifiable-trust-infrastructure.md](research/verifiable-trust-infr
 ## 17. Ballot & Rating Capture — Is Organised Local Opinion a Bug or Just Politics?
 
 **The commons loop ([design/USER-STORIES.md](design/USER-STORIES.md)) adds two new vote-like surfaces — the priority ballot and the outcome rating. Nullifier dedupe stops fake people. It does not stop coordinated real ones.**
+
+> *Design brief added 2026-08-21 — [research/rating-legibility-problem.md](research/rating-legibility-problem.md) is the doc behind this question. Four independent literatures (composite-index design, absolute-vs-rank, Goodhart/Campbell, reporting-bias denominator) converge on one capture-resistant shape: a multi-dimensional **absolute profile** (never an ordinal rank), a **hard official-record spine with a full-population denominator** (not citizen-report volume, which measures who reports), **fact and sentiment strictly segregated** (unauthenticated crowd feeling never moves the core signal — the review-bomb defense), **published weights**, and a **first-class right-of-reply**. Passing the non-partisanship test and surviving the backlash test turn out to be the same design.*
 
 A party cadre of genuine, verified residents voting as a bloc is legal, undetectable, and — arguably — simply organised local opinion, which is what politics *is*. The design bounds the damage (advisory ballot; ratings attach to projects; the representative score is derived arithmetic), but three exposures remain:
 

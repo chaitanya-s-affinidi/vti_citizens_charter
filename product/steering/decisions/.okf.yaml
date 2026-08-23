@@ -1,0 +1,22 @@
+# Open Knowledge Format (OKF) Index — V2
+# Regenerate after moving/adding docs.
+version: 2.1
+
+directory:
+  path: product/steering/decisions
+  type: decision-record
+
+documents:
+  - file: index.md
+    type: index
+    status: accepted
+    summary: "Architectural Decisions — Naadi"
+  - file: ADR-001-nadi-backend-language.md
+    type: decision-record
+    status: accepted
+    summary: "Nadi backend language — Rust vs Go (Rust chosen; I/O-bound benchmark + VTI stack alignment)"
+
+metadata:
+  total-files: 2
+  last-updated: 2026-08-13
+  generated-by: harvest-session
