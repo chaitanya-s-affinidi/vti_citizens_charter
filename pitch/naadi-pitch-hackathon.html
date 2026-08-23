@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Naadi — The Civic Pulse of India · Hackathon Pitch</title>
+<style>
+  :root{
+    --ink:#0a0f14;
+    --paper:#f4f1ea;
+    --muted:#8b9aa7;
+    --line:rgba(255,255,255,.10);
+    --pulse:#3ddc97;
+    --pulse-dim:#1f8f63;
+    --warn:#e8a33d;
+    --hot:#e5573f;
+    --blue:#5aa2e8;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+  .deck{height:100vh;width:100vw;position:relative}
+  .slide{position:absolute;inset:0;display:none;padding:clamp(28px,5vw,80px);
+    padding-top:clamp(48px,7.5vh,92px);padding-bottom:clamp(64px,8vh,104px);
+    flex-direction:column;justify-content:flex-start;overflow:hidden;animation:in .45s cubic-bezier(.2,.7,.3,1)}
+  .slide.on{display:flex}
+  /* cover-style slides stay vertically centered; content slides pin the title at the top */
+  .slide.cover{justify-content:center}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .wrap{width:100%;max-width:1180px;margin:0 auto}
+
+  .eyebrow{font-size:clamp(10px,1vw,12px);letter-spacing:.22em;text-transform:uppercase;color:var(--pulse);font-weight:700;
+    margin-bottom:clamp(14px,2vh,22px);display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--pulse);flex:none}
+  h1{font-family:var(--serif);font-size:clamp(40px,7.4vw,104px);line-height:.98;letter-spacing:-.025em;font-weight:400}
+  h2{font-family:var(--serif);font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:400;margin-bottom:clamp(8px,1.4vh,16px)}
+  h2 em{font-style:normal;color:var(--pulse)}
+  .st{font-size:clamp(17px,1.9vw,24px);line-height:1.4;color:rgba(244,241,234,.8);margin-bottom:clamp(8px,1.4vh,16px)}
+  .sub{font-size:clamp(13px,1.5vw,20px);line-height:1.5;color:rgba(244,241,234,.62);margin:0 0 clamp(10px,1.8vh,20px)}
+  .lede{font-size:clamp(15px,1.85vw,24px);line-height:1.5;color:#c6d2db;max-width:62ch}
+  .lede strong{color:var(--paper);font-weight:600}
+  .small{font-size:clamp(11px,1.05vw,14px);line-height:1.55;color:var(--muted)}
+
+  .cover{background:radial-gradient(1100px 620px at 78% 14%, rgba(61,220,151,.13), transparent 62%),linear-gradient(180deg,#0a0f14,#0d151b)}
+  .devanagari{font-size:clamp(46px,7vw,92px);line-height:1;color:var(--pulse);opacity:.9;margin-bottom:.12em}
+  .cover h1{margin:.06em 0 .28em}
+  .rule{height:1px;background:var(--line);margin:clamp(18px,3vh,32px) 0}
+
+  .ecg{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:.5;pointer-events:none}
+  .ecg path{fill:none;stroke:var(--pulse);stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;
+    animation:trace 3.4s cubic-bezier(.4,0,.2,1) .3s forwards}
+  @keyframes trace{to{stroke-dashoffset:0}}
+
+  /* icons */
+  .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex:none}
+
+  /* idea blocks */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,30px)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px)}
+  .blk{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.2vw,30px);
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));text-align:center}
+  .blk .ic{font-size:clamp(34px,3.6vw,52px);color:var(--pulse);margin-bottom:.35em}
+  .blk b{display:block;font-size:clamp(13px,1.35vw,18px);letter-spacing:-.01em;margin-bottom:.35em}
+  .blk span{display:block;font-size:clamp(11px,1.05vw,14px);line-height:1.5;color:var(--muted)}
+  .blk.bad .ic{color:var(--hot)} .blk.warn .ic{color:var(--warn)} .blk.blue .ic{color:var(--blue)}
+  .blk.bad{border-color:rgba(229,87,63,.32)} .blk.blue{border-color:rgba(90,162,232,.4)}
+  .blk.hi{border-color:rgba(61,220,151,.42);background:linear-gradient(180deg,rgba(61,220,151,.10),rgba(61,220,151,.02))}
+
+  .stat{font-family:var(--serif);font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.03em;color:var(--pulse)}
+  .stat.warn{color:var(--warn)} .stat.hot{color:var(--hot)}
+  .stat span{display:inline;font-size:inherit;color:inherit;line-height:inherit;margin:0}
+  .stat .dim{font-size:clamp(18px,1.9vw,24px);color:var(--paper);opacity:.85}
+
+  .quote{font-family:var(--serif);font-size:clamp(19px,2.5vw,34px);line-height:1.3;letter-spacing:-.015em}
+  .quote .k{color:var(--pulse)}
+  .tag{display:inline-block;font-size:clamp(9.5px,.92vw,11.5px);letter-spacing:.1em;text-transform:uppercase;
+    font-weight:700;padding:.34em .72em;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .tag.now{color:var(--pulse);border-color:rgba(61,220,151,.4)}
+  .tag.hot{color:var(--hot);border-color:rgba(229,87,63,.35)}
+  .blk .tag{display:inline-block;font-size:clamp(9.5px,.92vw,11.5px);line-height:1.2;color:var(--pulse);border-color:rgba(61,220,151,.4)}
+  .foot{margin-top:clamp(14px,2.2vh,26px);padding-top:clamp(10px,1.6vh,18px);border-top:1px solid var(--line)}
+
+  /* scene svgs */
+  .scene{width:100%;height:auto;display:block}
+  .scene text{font-family:var(--sans);fill:var(--muted)}
+  .scene .lbl{font-size:13px;letter-spacing:.04em}
+  .scene .lblB{font-size:14px;fill:var(--paper);font-weight:600}
+
+  /* fragments */
+  .f{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+  .f.show{opacity:1;transform:none}
+  svg .f{transform:none}
+  .f-state{opacity:1 !important;transform:none !important}
+  .ghost{opacity:0;transition:opacity .55s ease}
+  .ghost.show{opacity:1}
+  [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease .1s}
+  .show [pathLength],[pathLength].show{stroke-dashoffset:0}
+  .f-pulse.show{animation:glow 1.4s ease .2s}
+  @keyframes glow{0%{filter:none}35%{filter:drop-shadow(0 0 16px rgba(61,220,151,.85))}100%{filter:none}}
+  .jitter.show{animation:jit .5s ease 1s 2}
+  @keyframes jit{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  @media (prefers-reduced-motion:reduce){
+    .f{transition:none}
+    [pathLength]{transition:none}
+    .ecg path{animation-duration:.01s}
+  }
+
+  /* arrows field (undirected slide) */
+  .field{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1.4vw,18px);align-items:center}
+  .arr{font-size:clamp(20px,2.4vw,34px);color:var(--muted);display:grid;place-items:center;
+    transform:rotate(var(--r));transition:transform 1.1s cubic-bezier(.4,0,.2,1),color 1.1s ease}
+  .aim.show .arr{transform:rotate(0deg);color:var(--pulse)}
+
+  /* mockup frames */
+  .shots{display:flex;gap:clamp(16px,2.4vw,40px);justify-content:center;align-items:flex-start;flex:1;min-height:0}
+  .shot{flex:none;text-align:center}
+  .shot .cap{font-size:clamp(10px,.95vw,12.5px);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:10px}
+  .bezel{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d151b;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .bezel iframe{border:0;pointer-events:none;display:block;background:#fff;transform-origin:top left}
+  .phone-f{width:calc(390px * var(--s,.6));height:calc(760px * var(--s,.6))}
+  .phone-f iframe{width:390px;height:760px;transform:scale(var(--s,.6))}
+  .desk-f{width:calc(1240px * var(--s,.44));height:calc(800px * var(--s,.44))}
+  .desk-f iframe{width:1240px;height:800px;transform:scale(var(--s,.44))}
+  .flowhead{margin-bottom:clamp(10px,1.6vh,18px)}
+  .flowhead h2{margin-bottom:.35em}
+  .flowhead .eyebrow{font-size:clamp(13px,1.4vw,18px);letter-spacing:.14em}
+  .slide.flow{justify-content:flex-start;padding-top:clamp(48px,7.5vh,92px)}
+
+  /* architecture strip */
+  .arch{display:flex;align-items:stretch;gap:10px;margin-top:clamp(14px,2.4vh,28px)}
+  .zone{border:1px dashed var(--line);border-radius:14px;padding:16px 12px 12px;flex:1;min-width:0;position:relative}
+  .zone>.zl{position:absolute;top:-9px;left:12px;background:var(--ink);padding:0 8px;
+    font-size:clamp(9px,.85vw,11px);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .zone.g{border-color:rgba(61,220,151,.45)} .zone.g>.zl{color:var(--pulse)}
+  .zone.b{border-color:rgba(90,162,232,.5)} .zone.b>.zl{color:var(--blue)}
+  .nodes{display:flex;flex-direction:column;gap:8px}
+  .node{border:1px solid var(--line);border-radius:9px;padding:.55em .7em;font-size:clamp(10px,1vw,13px);
+    color:#c6d2db;line-height:1.3;background:rgba(255,255,255,.03);display:flex;align-items:center;gap:.6em}
+  .node .ic{font-size:clamp(16px,1.6vw,22px);color:var(--muted)}
+  .node b{display:block;color:var(--paper);font-weight:650}
+  .node.g .ic{color:var(--pulse)} .node.b .ic{color:var(--blue)}
+  .node.g{border-color:rgba(61,220,151,.4)} .node.b{border-color:rgba(90,162,232,.45)}
+  .arrow{align-self:center;color:var(--muted);font-size:clamp(14px,1.6vw,22px);flex:none}
+  .legend{display:flex;gap:22px;margin-top:14px;font-size:clamp(10px,.95vw,12.5px);color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .legend .lg i{background:var(--pulse)} .legend .lb i{background:var(--blue)}
+
+  /* timeline */
+  .tline{position:relative;margin-top:clamp(18px,3vh,34px)}
+  .tline .rail{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--line)}
+  .tline .railfill{position:absolute;left:0;top:26px;height:2px;background:var(--pulse);width:0;transition:width .9s ease}
+  .tsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,26px);position:relative}
+  .tstep{text-align:center}
+  .tstep .dot{width:54px;height:54px;border-radius:99px;border:1px solid var(--line);display:grid;place-items:center;
+    margin:0 auto 12px;background:var(--ink);position:relative;z-index:1}
+  .tstep .dot .ic{font-size:26px;color:var(--pulse)}
+  .tstep b{display:block;font-size:clamp(12px,1.2vw,16px);margin-bottom:.3em}
+  .tstep span{display:block;font-size:clamp(10.5px,1vw,13px);color:var(--muted);line-height:1.45}
+  .tstep .tag{margin-bottom:10px}
+
+  /* notes: hidden in deck */
+  .notes{display:none}
+
+  /* chrome */
+  .bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.07);z-index:20}
+  .bar i{display:block;height:100%;background:var(--pulse);transition:width .35s cubic-bezier(.2,.7,.3,1)}
+  .nav{position:fixed;bottom:16px;right:clamp(18px,4vw,44px);display:flex;align-items:center;gap:14px;z-index:20;
+    font-size:11px;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .nav button{background:none;border:1px solid var(--line);color:var(--muted);width:26px;height:26px;border-radius:6px;
+    cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center}
+  .nav button:hover{color:var(--pulse);border-color:var(--pulse-dim)}
+  .brand{position:fixed;bottom:16px;left:clamp(18px,4vw,44px);z-index:20;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:rgba(255,255,255,.22);font-weight:700}
+  .act{position:fixed;top:16px;right:clamp(18px,4vw,44px);z-index:20;font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(255,255,255,.25);font-weight:700}
+  .hint{position:fixed;top:16px;left:clamp(18px,4vw,44px);z-index:20;font-size:10px;letter-spacing:.12em;
+    color:rgba(255,255,255,.18);font-weight:600}
+
+  /* ── presenter view ── */
+  body.presenter{overflow:auto}
+  body.presenter .deck,body.presenter .nav,body.presenter .bar,body.presenter .brand,body.presenter .act,body.presenter .hint{display:none}
+  #pv{display:none}
+  body.presenter #pv{display:grid;min-height:100vh;grid-template-rows:auto 1fr auto;padding:28px 34px;gap:18px}
+  #pv header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+  #pv .pvtitle{font-family:var(--serif);font-size:clamp(22px,3vw,38px);letter-spacing:-.02em}
+  #pv .pvmeta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+  #pv .pvmeta b{color:var(--pulse);font-size:22px;display:block}
+  #pv .pvnotes{font-size:clamp(16px,1.6vw,21px);line-height:1.65;color:#d6dee5;max-width:75ch}
+  #pv .pvnotes p+p{margin-top:.8em}
+  #pv .pvnotes strong{color:var(--pulse)}
+  #pv .pvfrag{font-size:12px;color:var(--warn);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+  #pv footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+  #pv footer .nx b{color:var(--paper)}
+  #pv .noopener{color:var(--hot);font-size:15px}
+
+  @media (max-width:820px){
+    .trio,.duo{grid-template-columns:1fr}
+    .slide{justify-content:flex-start;padding-top:56px;overflow-y:auto}
+    .shots{flex-wrap:wrap}
+    .arch{flex-direction:column}
+    .arrow{transform:rotate(90deg)}
+    .tsteps{grid-template-columns:1fr 1fr}
+    .tline .rail,.tline .railfill{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ inline icon sprite (offline, stroke=currentColor) ═══ -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5"/><circle cx="17.5" cy="9.5" r="2.7"/><path d="M18.5 14.6c2.2.5 3.5 2 3.5 4.4"/></symbol>
+  <symbol id="i-ballot" viewBox="0 0 24 24"><rect x="4" y="12" width="16" height="8" rx="2"/><path d="M9 12h6"/><path d="M9 9V4h6v5"/><path d="M10.6 6.4l1.2 1.2 2-2.2"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4l12 4V6L3 10z"/><path d="M15 8.5c2 .5 3 1.6 3 3.5s-1 3-3 3.5"/><path d="M6.5 14.8l1 5.2h3l-.8-4.4"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.9-6.6"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="M6 13c6.7 0 6.7-10 0-10"/><path d="M6 13l8.5 8"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M5 10v.01M19 14v.01"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="4"/><rect x="5.5" y="13" width="13" height="8"/><path d="M12 9v12"/><path d="M12 9s-1.5-5-4.2-5S6 9 12 9zm0 0s1.5-5 4.2-5S18 9 12 9z"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M13 5l6 6"/><path d="M11 7l6 6"/><path d="M15.5 8.5L6 18"/><path d="M3 21h9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/><path d="M8.3 11l2 2 3.6-3.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.7-3.4 7.7-7 9.5-3.6-1.8-7-4.8-7-9.5V6l7-3z"/></symbol>
+  <symbol id="i-shield-off" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.7-3.4 7.7-7 9.5-3.6-1.8-7-4.8-7-9.5V6l7-3z"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-key-off" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10.5 12.5L20 3"/><path d="M16 7l3 3"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 6.5-10 6.5c-1.8 0-3.4-.5-4.8-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M4 21L10 3"/><path d="M20 21L14 3"/><path d="M12 6v2M12 11v2M12 16v2"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M7 21V4h7a3.5 3.5 0 0 1 3.5 3.5V9"/><path d="M15 9h5l-1.2 3h-2.6L15 9z"/><path d="M16.3 15v2M14 13.5l-1.4 1.4M18.6 13.5l1.4 1.4"/><path d="M4 21h6"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 14h9l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3l4 4L8.5 20.5 3 21.5l1-5.5L17 3z"/><path d="M14.5 5.5l4 4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 15l3.2-4 3 2.4L19 7.5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M7.5 20.5h9"/><path d="M4.5 7.5h15"/><path d="M6.5 7.5L4 13a2.8 2.8 0 0 0 5.4 0L7 7.5zM17.5 7.5L15 13a2.8 2.8 0 0 0 5.4 0l-2.4-5.5z"/></symbol>
+  <symbol id="i-govt" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10h14v11"/><path d="M3 10l9-6 9 6"/><path d="M9 21v-6M15 21v-6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 11.5a2.5 2.5 0 0 1 2.5 2.5c0 2.4-.4 4.7-1.3 6.8"/><path d="M12 7.5a6.5 6.5 0 0 1 6.5 6.5c0 1.9-.2 3.7-.7 5.4"/><path d="M5.6 13.2A6.4 6.4 0 0 1 12 7.5"/><path d="M9.4 14a2.6 2.6 0 0 1 .1 1c-.2 2-.8 3.9-1.8 5.6"/><path d="M12 3.5c5.8 0 10.5 4.7 10.5 10.5"/><path d="M1.5 14C1.5 8.2 6.2 3.5 12 3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3s5 4.8 5 9.2a5 5 0 0 1-10 0c0-1.6.6-3.1 1.6-4.6.3 1.2 1 2 2 2.4C10.2 7.6 12 3 12 3z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.2" cy="10.8" r="2"/><path d="M5.5 16c.5-1.5 1.5-2.2 2.7-2.2s2.2.7 2.7 2.2"/><path d="M14 9.5h5M14 13h5"/></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><ellipse cx="12" cy="10" rx="6" ry="7"/><path d="M9 21h6M12 17v4"/><path d="M9.5 7.5c.6-1 1.5-1.8 2.5-2"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17.5 5H7l5.8 7L7 19h10.5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="5.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/><path d="M7.5 5.5h7a3.5 3.5 0 0 1 0 7h-5a3.5 3.5 0 0 0 0 7h7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.5v.01"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4"/><path d="M9.5 2.5h5M12 2.5V6"/></symbol>
+</svg>
+
+<div class="deck" id="deck">
+
+<!-- ═══════════ 1 · COVER ═══════════ -->
+<section class="slide on cover" data-act="">
+  <div class="wrap">
+    <div class="devanagari">नाडी</div>
+    <h1>The civic pulse<br>of India.</h1>
+    <div class="lede">Local governance made <strong>visible, measurable, and consequential.</strong></div>
+    <div class="rule"></div>
+    <div class="small">Naadi — <em>pulse</em> · <em>channel</em> · <em>life force</em>.</div>
+  </div>
+  <svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0 130 L200 130 L232 130 L248 96 L266 160 L284 44 L302 130 L340 130 L520 130 L552 130 L568 96 L586 160 L604 44 L622 130 L660 130 L840 130 L872 130 L888 96 L906 160 L924 44 L942 130 L980 130 L1200 130"/>
+  </svg>
+  <aside class="notes">
+    <p>One line of setup. Naadi fixes India's broken feedback loop between citizens and the people who are supposed to serve them. Then move fast — this is the hackathon cut.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 2 · THE PROBLEM ═══════════ -->
+<section class="slide" data-act="Problem" data-auto>
+  <div class="wrap">
+    <h2>The <em>problem.</em></h2>
+    <div class="st">The governance feedback loop is broken.</div>
+    <div class="duo" style="margin-top:clamp(10px,2vh,24px)">
+      <div class="card-loop" style="border:1px solid rgba(61,220,151,.42);border-radius:12px;padding:clamp(14px,1.7vw,24px);background:linear-gradient(180deg,rgba(61,220,151,.08),rgba(61,220,151,.02))">
+        <div class="loop-t" style="color:var(--pulse);font-size:clamp(10px,.95vw,12px);letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:.9em">How it should work</div>
+        <div class="loop" style="font-family:var(--sans);font-size:clamp(12px,1.2vw,16px);line-height:2.1;color:#bccad4">
+          <span class="f" style="display:block">Citizen faces a problem</span>
+          <span class="f" style="display:block">reports it, easily</span>
+          <span class="f" style="display:block">reaches the right person</span>
+          <span class="f" style="display:block">fixed, visibly</span>
+          <span class="f" style="display:block;color:var(--pulse)">performance wins votes</span>
+        </div>
+      </div>
+      <div class="card-loop" style="border:1px solid rgba(229,87,63,.35);border-radius:12px;padding:clamp(14px,1.7vw,24px);background:linear-gradient(180deg,rgba(229,87,63,.07),rgba(229,87,63,.02))">
+        <div class="loop-t" style="color:var(--hot);font-size:clamp(10px,.95vw,12px);letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:.9em">What actually happens</div>
+        <div class="loop" style="font-family:var(--sans);font-size:clamp(12px,1.2vw,16px);line-height:2.1;color:#bccad4">
+          <span class="f" style="display:block">Citizen faces a problem</span>
+          <span class="f" style="display:block">no easy way to report</span>
+          <span class="f" style="display:block">complaint enters a black hole</span>
+          <span class="f" style="display:block">no owner, no consequence</span>
+          <span class="f" style="display:block;color:var(--hot)">vote runs on caste, religion, freebies</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two columns reveal line by line. Left: how the loop should work. Right: what actually happens — the complaint enters a black hole, nothing has an owner or a consequence, and the vote falls back to caste, religion and freebies.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 3 · THE BROKEN SYSTEM ═══════════ -->
+<section class="slide" data-act="Problem" data-auto>
+  <div class="wrap">
+    <h2>The <em>broken system.</em></h2>
+    <div class="st">India already has tools. None of them have credibility.</div>
+    <div class="duo" style="margin-top:clamp(8px,1.6vh,20px);align-items:start">
+      <div class="f">
+        <div class="small" style="color:var(--pulse);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.7em">What already exists</div>
+        <div class="lede" style="font-size:clamp(14px,1.6vw,20px)">Complaint portals, and reps posting their "work" on WhatsApp, X, Facebook, the news.</div>
+        <div class="sub" style="margin-top:.8em">Anybody can post anything. Mostly propaganda. No benchmark to check the work against. No way to verify it is real. No honest feedback from citizens.</div>
+      </div>
+      <div class="f">
+        <div class="small" style="color:var(--hot);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:.7em">The legal route is near-dead</div>
+        <div class="trio" style="grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px)">
+          <div class="blk">
+            <div class="stat hot"><span class="f-count" data-count="99">0</span></div>
+            <span style="margin-top:.6em">RTI activists murdered using India's own transparency law</span>
+          </div>
+          <div class="blk">
+            <div class="stat hot"><span class="f-count" data-count="2">0</span><span class="dim"> / 193</span></div>
+            <span style="margin-top:.6em">convictions among politicians charged by the ED* in a decade</span>
+          </div>
+        </div>
+        <div class="small f" style="margin-top:.8em">*Enforcement Directorate — India's financial-crimes agency. Being charged is the punishment; conviction is a rounding error.</div>
+      </div>
+    </div>
+    <div class="foot f" style="font-size:clamp(14px,1.5vw,20px);color:#c6d2db">And anti-incumbency is abundant but blind — <strong style="color:var(--paper)">performers are voted out as often as non-performers.</strong></div>
+  </div>
+  <aside class="notes">
+    <p>Two beats. First, plenty of tools already exist — complaint apps, and reps blasting "I built this road" on WhatsApp and X — but none carry credibility: anybody can post anything, it's mostly propaganda, there's no benchmark and no way to verify. Second, the legal route to hold anyone accountable is effectively dead: ~99 RTI activists murdered; 2 convictions out of 193 politicians charged by the Enforcement Directorate in a decade.</p>
+    <p>ED = Enforcement Directorate (financial-crimes agency), NOT the Election Commission — spell it out. Close on the real insight: the consequence — the vote — exists, but it can't aim, because nobody can tell a performer from a non-performer.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 4 · ECONOMICS OF LOCAL POLITICS ═══════════ -->
+<section class="slide" data-act="Problem">
+  <div class="wrap">
+    <h2>The economics of <em>local politics.</em></h2>
+    <div class="st">What a local ward seat actually costs — against a salary of ₹25,000 a month.</div>
+    <div class="duo" style="align-items:center">
+      <svg class="scene" viewBox="0 0 460 310" style="max-height:42vh">
+        <line x1="30" y1="270" x2="440" y2="270" stroke="var(--line)" stroke-width="1"/>
+        <g class="f">
+          <rect x="80" y="230" width="90" height="40" rx="4" fill="rgba(139,154,167,.25)" stroke="var(--muted)"/>
+          <text class="lblB" x="125" y="218" text-anchor="middle">₹0.5–1M</text>
+          <text class="lbl" x="125" y="294" text-anchor="middle">legal spend cap</text>
+        </g>
+        <g class="f">
+          <rect x="270" y="50" width="90" height="220" rx="4" fill="rgba(232,163,61,.18)" stroke="var(--warn)"/>
+          <text class="lblB" x="315" y="38" text-anchor="middle" fill="var(--warn)">₹3.9–6.9M</text>
+          <text class="lbl" x="315" y="294" text-anchor="middle">actual spend</text>
+        </g>
+        <g class="ghost" id="spendband">
+          <rect x="270" y="50" width="90" height="106" rx="4" fill="rgba(229,87,63,.3)" stroke="var(--hot)"/>
+        </g>
+      </svg>
+      <div>
+        <div class="f" data-reveal="#spendband">
+          <div class="stat hot" style="margin-bottom:.15em">48% <span class="dim">invisible</span></div>
+          <div style="display:flex;gap:16px;color:var(--hot);font-size:clamp(20px,2.2vw,30px);margin-top:.5em">
+            <svg class="ic"><use href="#i-cash"/></svg>
+            <svg class="ic"><use href="#i-gift"/></svg>
+            <svg class="ic"><use href="#i-flame"/></svg>
+            <span class="small" style="align-self:center;color:var(--muted)">cash · liquor · gifts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot f" style="font-size:clamp(14px,1.5vw,20px);color:#c6d2db">The only way to win is to spend — so the system selects for <strong style="color:var(--paper)">corrupt people, not good ones.</strong></div>
+  </div>
+  <aside class="notes">
+    <p>Legal cap first (₹0.5–1M), then actual spend towering over it (₹3.9–6.9M), then the highlight — ~48% invisible: cash, liquor, gifts.</p>
+    <p>FLAG for Chai: confirm exactly which office this ₹3.9–6.9M is for. Existing research notes attribute it to a Maharashtra corporator ward seat (large corporation). Say the office out loud so the number is defensible.</p>
+    <p>The gap between a ₹25k/month honorarium and a multi-million-rupee seat is the engine of corruption: good people can't afford to win, so the system selects for people who treat the seat as a business.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 5 · STAKEHOLDERS ═══════════ -->
+<section class="slide" data-act="Solution">
+  <div class="wrap">
+    <h2>Two stakeholders. <em>One loop.</em></h2>
+    <div class="st">Fix the citizen's problem first. Then the representative's.</div>
+    <div class="duo" style="margin-top:clamp(10px,2vh,24px)">
+      <div class="blk hi f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.4em"><svg class="ic" style="font-size:clamp(30px,3.2vw,46px);color:var(--pulse)"><use href="#i-people"/></svg><b style="font-size:clamp(17px,1.9vw,26px);margin:0">The citizen</b></div>
+        <div class="lede" style="font-size:clamp(15px,1.7vw,22px)">Frustrated that <strong>nothing changes.</strong><br>Ballot choices: <strong>bad or worse.</strong><br>Desperate to <strong>see things get done.</strong></div>
+      </div>
+      <div class="blk hi f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.4em"><svg class="ic" style="font-size:clamp(30px,3.2vw,46px);color:var(--pulse)"><use href="#i-person"/></svg><b style="font-size:clamp(17px,1.9vw,26px);margin:0">The representative</b></div>
+        <div class="lede" style="font-size:clamp(15px,1.7vw,22px)">A <strong>five-year clock.</strong><br><strong>No job security.</strong><br>Pays <strong>millions</strong> for claims no one can verify.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Citizen first — that's the priority. They have no instrument for shared problems: no way to show 300 people care about one asset, and no one whose re-election depends on it. Then the representative: a five-year clock, no security, buying unverifiable proof with millions.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 6 · HOW NAADI WORKS ═══════════ -->
+<section class="slide" data-act="Solution">
+  <div class="wrap" style="max-width:1080px">
+    <h2>How Naadi <em>works.</em></h2>
+    <div class="st">One loop. Every step signed. Every actor named.</div>
+    <svg class="scene" viewBox="0 0 700 470" style="max-height:62vh;margin:8px auto 0">
+      <circle cx="350" cy="235" r="175" fill="none" stroke="var(--pulse-dim)" stroke-width="2"/>
+      <g fill="var(--pulse-dim)" stroke="none">
+        <g transform="translate(438,84.5) rotate(120)"><path d="M-6 -4 L7 0 L-6 4 Z"/></g>
+        <g transform="translate(525,235) rotate(180)"><path d="M-6 -4 L7 0 L-6 4 Z"/></g>
+        <g transform="translate(438,385.5) rotate(240)"><path d="M-6 -4 L7 0 L-6 4 Z"/></g>
+        <g transform="translate(262,385.5) rotate(300)"><path d="M-6 -4 L7 0 L-6 4 Z"/></g>
+        <g transform="translate(175,235) rotate(0)"><path d="M-6 -4 L7 0 L-6 4 Z"/></g>
+        <g transform="translate(262,84.5) rotate(60)"><path d="M-6 -4 L7 0 L-6 4 Z"/></g>
+      </g>
+      <!-- top: report (citizen) -->
+      <g>
+        <circle cx="350" cy="60" r="34" fill="var(--ink)" stroke="var(--pulse)" stroke-width="1.6"/>
+        <use href="#i-megaphone" x="333" y="43" width="34" height="34" stroke="var(--pulse)"/>
+        <text class="lblB" x="350" y="18" text-anchor="middle">Citizen reports an issue</text>
+      </g>
+      <!-- UR: neighbours vote priorities (citizen) -->
+      <g>
+        <circle cx="510" cy="147" r="34" fill="var(--ink)" stroke="var(--pulse)" stroke-width="1.6"/>
+        <use href="#i-ballot" x="493" y="130" width="34" height="34" stroke="var(--pulse)"/>
+        <text class="lblB" x="552" y="140">Neighbours vote</text>
+        <text class="lbl" x="552" y="158">on priorities</text>
+      </g>
+      <!-- LR: rep commits plan (changemaker) -->
+      <g>
+        <circle cx="510" cy="323" r="34" fill="var(--ink)" stroke="var(--blue)" stroke-width="1.8"/>
+        <use href="#i-pen" x="493" y="306" width="34" height="34" stroke="var(--blue)"/>
+        <text class="lblB" x="552" y="318" fill="var(--blue)">Changemaker</text>
+        <text class="lbl" x="552" y="336" fill="var(--blue)">commits a plan</text>
+      </g>
+      <!-- bottom: rep finishes work (changemaker) NEW -->
+      <g>
+        <circle cx="350" cy="410" r="34" fill="var(--ink)" stroke="var(--blue)" stroke-width="1.8"/>
+        <use href="#i-check" x="333" y="393" width="34" height="34" stroke="var(--blue)"/>
+        <text class="lblB" x="350" y="468" text-anchor="middle" fill="var(--blue)">Changemaker finishes the work</text>
+      </g>
+      <!-- LL: citizen rates (citizen) -->
+      <g>
+        <circle cx="190" cy="323" r="34" fill="var(--ink)" stroke="var(--pulse)" stroke-width="1.6"/>
+        <use href="#i-chart" x="173" y="306" width="34" height="34" stroke="var(--pulse)"/>
+        <text class="lblB" x="148" y="318" text-anchor="end">Citizen rates</text>
+        <text class="lbl" x="148" y="336" text-anchor="end">the work</text>
+      </g>
+      <!-- UL: public record -->
+      <g>
+        <circle cx="190" cy="147" r="34" fill="var(--ink)" stroke="var(--pulse)" stroke-width="1.6"/>
+        <use href="#i-ledger" x="173" y="130" width="34" height="34" stroke="var(--pulse)"/>
+        <text class="lblB" x="148" y="140" text-anchor="end">Public record</text>
+        <text class="lbl" x="148" y="158" text-anchor="end">of who delivered</text>
+      </g>
+      <circle cx="350" cy="235" r="175" fill="none" stroke="var(--pulse)" stroke-width="2.5" stroke-dasharray="10 520" opacity=".9">
+        <animate attributeName="stroke-dashoffset" from="0" to="-530" dur="4.5s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+  </div>
+  <aside class="notes">
+    <p>Walk the ring clockwise. Citizen reports a commons issue. Neighbours vote on priorities (this merges the old confirm + vote into one step). The changemaker commits a plan (blue = changemaker step). The changemaker finishes the work (the step that was missing before). The citizen rates the work — the project, never the person. It all rolls into a permanent public record of who actually delivered.</p>
+    <p>The ring pulses continuously — that's the name: the civic pulse, taken continuously.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 7 · SCREEN — CITIZEN 1 ═══════════ -->
+<section class="slide flow" data-act="Screens">
+  <div class="wrap flowhead">
+    <h2>Citizen · <em>mobile.</em></h2>
+    <div class="st">One identity. Report anything on the commons.</div>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="cap">Verify with Aadhaar · one person, one identity</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/citizen-onboard.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Report a commons issue</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/citizen-report.html" loading="lazy"></iframe></div></div>
+  </div>
+  <aside class="notes">
+    <p>Left: verify once against Aadhaar — one person, one identity, one area. Right: report a public-asset issue, photo plus location, public or anonymous on every report. Personal grievances are out of scope by design.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 8 · SCREEN — CITIZEN 2 ═══════════ -->
+<section class="slide flow" data-act="Screens">
+  <div class="wrap flowhead">
+    <h2>Citizen · <em>mobile.</em></h2>
+    <div class="st">What your area wants — and who is delivering.</div>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="cap">Issues in your area · ranked by votes</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/citizen-area.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">Changemakers in your area · Goodwill score</div><div class="bezel phone-f" style="--s:.58"><iframe src="../product/mockups/hackathon/changemakers.html" loading="lazy"></iframe></div></div>
+  </div>
+  <aside class="notes">
+    <p>Left: the area's issues, ranked purely by votes — priority is set by residents, not by opinion. There is deliberately no personal "my priorities" screen; the ranking is the priority.</p>
+    <p>Right: the new centerpiece — Changemakers in your area. Anyone doing public work — the corporator, an independent, an NGO, a community organizer — with an explicit Goodwill score (0–1000), role label, subtle party affiliation, and recent-work counts. People in power earn less for the same work.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 9 · SCREEN — CHANGEMAKER 1 ═══════════ -->
+<section class="slide flow" data-act="Screens">
+  <div class="wrap flowhead">
+    <h2>Changemaker · <em>desktop.</em></h2>
+    <div class="st">The area's asks become a signed plan.</div>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="cap">What the area asked for</div><div class="bezel desk-f" style="--s:.42"><iframe src="../product/mockups/hackathon/changemaker-dashboard.html" loading="lazy"></iframe></div></div>
+    <div class="shot"><div class="cap">My committed plan</div><div class="bezel desk-f" style="--s:.42"><iframe src="../product/mockups/hackathon/changemaker-plan.html" loading="lazy"></iframe></div></div>
+  </div>
+  <aside class="notes">
+    <p>"Changemaker", not "representative" — this surface is for anyone doing the work, incumbent or challenger. Left: what the area asked for, ranked. Right: signed commitments with dates. Framed as a carrot — show good work — not a stick that shames incumbents into killing the app.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 10 · SCREEN — CHANGEMAKER 2 ═══════════ -->
+<section class="slide flow" data-act="Screens">
+  <div class="wrap flowhead">
+    <h2>Changemaker · <em>desktop.</em></h2>
+    <div class="st">My Goodwill — a record that replaces a campaign.</div>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="cap">My Goodwill · 0–1000 · recomputable by anyone</div><div class="bezel desk-f" style="--s:.52"><iframe src="../product/mockups/hackathon/changemaker-record.html" loading="lazy"></iframe></div></div>
+  </div>
+  <aside class="notes">
+    <p>The Goodwill score, 0–1000. Earned from work delivered, weighted by effort size (big / medium / small) and by citizen ratings; recent work counts more; people in power carry a handicap. Every input is public and recomputable — nothing to buy, nothing to edit. This screen is the substitute for a multi-million-rupee campaign.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 11 · SCREEN — ADMIN ═══════════ -->
+<section class="slide flow" data-act="Screens">
+  <div class="wrap flowhead">
+    <h2>Administrator · <em>portal.</em></h2>
+    <div class="st">One issuing authority. Reps and contestants. No gatekeeping.</div>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="cap">Registration &amp; identity operations</div><div class="bezel desk-f" style="--s:.52"><iframe src="../product/mockups/hackathon/admin.html" loading="lazy"></iframe></div></div>
+  </div>
+  <aside class="notes">
+    <p>A single issuing authority registers two kinds of people: elected representatives (matched against the election record) and contestants — challengers, independents, NGOs, organizers. No department-staff accounts — they aren't stakeholders in the loop. Every admin action is itself a signed ledger entry; the portal can never hide, edit or reweight content.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 12 · FEATURES ═══════════ -->
+<section class="slide" data-act="Features">
+  <div class="wrap">
+    <h2>The <em>features.</em></h2>
+    <div class="st">Narrow on purpose — and hard to abuse.</div>
+    <div class="trio" style="margin-top:clamp(8px,1.6vh,20px)">
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-road"/></svg>
+        <b>Commons only</b>
+        <span>roads · lights · water · garbage — never personal grievances (the state's portals do those)</span>
+      </div>
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-pin"/></svg>
+        <b>One person, one area — frozen 1 year</b>
+        <span>tied to biometrically-deduplicated Aadhaar; you can't switch areas just before an election</span>
+      </div>
+      <div class="blk warn f">
+        <svg class="ic"><use href="#i-clock"/></svg>
+        <b>Ignored issues age in public</b>
+        <span>"#1 priority · ignored 14 weeks" — no shaming needed, the clock is the pressure</span>
+      </div>
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-idcard"/></svg>
+        <b>Public vs private record</b>
+        <span>only the election-commission public identity is shown; reps explicitly opt in to what's public</span>
+      </div>
+      <div class="blk bad f">
+        <svg class="ic"><use href="#i-scale"/></svg>
+        <b>Libel-safe by design</b>
+        <span>no personal claims, only delivered work — the in/out boundary is legally reviewed for India's libel laws</span>
+      </div>
+      <div class="blk bad f">
+        <svg class="ic"><use href="#i-megaphone"/></svg>
+        <b>No comment section in V0</b>
+        <span>comment threads are a capture and abuse surface — structured entries only</span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Six features, each also a defence. Commons only. One person one area, Aadhaar-deduplicated, frozen a year so nobody games registration before an election. Ignored issues age visibly. Only public, opt-in identity information is shown. The in/out boundary is drawn against India's libel exposure and legally reviewed. And no comment section in V0 — comments are where these things get captured.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 13 · GOODWILL ENGINE ═══════════ -->
+<section class="slide" data-act="Features">
+  <div class="wrap">
+    <h2>The <em>Goodwill engine.</em></h2>
+    <div class="st">A performance reward — not a punishment.</div>
+    <div class="trio" style="margin-top:clamp(10px,2vh,24px)">
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-sigma"/></svg>
+        <b>Earned from real work</b>
+        <span>points per action, weighted by effort size and by how many priority votes it answered</span>
+      </div>
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-timer"/></svg>
+        <b>Recent work counts more</b>
+        <span>weighted to the ~5-year election cycle — what you did lately matters more than long ago</span>
+      </div>
+      <div class="blk hi f">
+        <svg class="ic"><use href="#i-scale"/></svg>
+        <b>Power carries a handicap</b>
+        <span>those in office earn less for the same work; independents and NGOs earn more — it's harder for them</span>
+      </div>
+    </div>
+    <div class="foot small f">The rules are <strong style="color:#c6d2db">public, debatable, and votable.</strong> The value: citizens finally see who delivers; changemakers get proof that money can't buy.</div>
+  </div>
+  <aside class="notes">
+    <p>The Goodwill score is framed as a reward, never a punishment. Earned from real delivered work, weighted by effort and by the priority votes it answered. Recent work is weighted more, tied to the election cycle. People in power carry a handicap — they have budget and staff, so the same work earns them less than an independent or an NGO. And the scoring rules themselves are public and can be debated and voted on.</p>
+    <p>This is where citizen value and changemaker value meet: citizens see who actually delivers; a good changemaker gets a credential money can't fake.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 14 · ANTI-GAMING ═══════════ -->
+<section class="slide" data-act="Anti-gaming">
+  <div class="wrap">
+    <h2>How it can be <em>gamed</em> — and how we stop it.</h2>
+    <div class="st">We state the attacks before anyone else does.</div>
+    <div class="duo" style="grid-template-columns:1fr 1fr;margin-top:clamp(8px,1.6vh,20px);gap:clamp(10px,1.6vw,22px)">
+      <div class="blk bad f" style="text-align:left;display:flex;gap:1em;align-items:flex-start">
+        <svg class="ic" style="font-size:30px;margin-top:.15em"><use href="#i-layers"/></svg>
+        <span><b style="display:block;color:var(--hot)">Duplicate records of one issue</b><span>guard: strict de-duplication so one problem = one record, not hundreds</span></span>
+      </div>
+      <div class="blk bad f" style="text-align:left;display:flex;gap:1em;align-items:flex-start">
+        <svg class="ic" style="font-size:30px;margin-top:.15em"><use href="#i-fingerprint"/></svg>
+        <span><b style="display:block;color:var(--hot)">One person spamming complaints</b><span>guard: a correlation ID links each anonymous proof to one identity — without revealing who</span></span>
+      </div>
+      <div class="blk bad f" style="text-align:left;display:flex;gap:1em;align-items:flex-start">
+        <svg class="ic" style="font-size:30px;margin-top:.15em"><use href="#i-pin"/></svg>
+        <span><b style="display:block;color:var(--hot)">"32 people in one house" fraud</b><span>guard: one person, one area, frozen for a year, with background checks</span></span>
+      </div>
+      <div class="blk bad f" style="text-align:left;display:flex;gap:1em;align-items:flex-start">
+        <svg class="ic" style="font-size:30px;margin-top:.15em"><use href="#i-megaphone"/></svg>
+        <span><b style="display:block;color:var(--hot)">Comment-section brigading</b><span>guard: no comments in V0 — structured entries only</span></span>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Say the attacks out loud — it buys credibility. Duplicate records of the same pothole → strict de-duplication. One anonymous person filing the same complaint 100 times → a correlation ID that ties each ZKP proof to a single identity without ever revealing who. Registration fraud, the "32 people in one flat" pattern the ED has flagged → one person, one area, frozen a year, plus background checks. And comment brigading → simply no comments in V0.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 15 · GO TO MARKET ═══════════ -->
+<section class="slide" data-act="Go to market">
+  <div class="wrap">
+    <h2>Go to <em>market.</em></h2>
+    <div class="st">How we reach the ground — each step with a real gate.</div>
+    <div class="tline">
+      <div class="rail"></div><div class="railfill" id="rf2"></div>
+      <div class="tsteps">
+        <div class="tstep f" data-rail="33">
+          <div class="dot"><svg class="ic"><use href="#i-search"/></svg></div>
+          <span class="tag now">1</span>
+          <b>Partner with think tanks</b>
+          <span>credibility, research, and introductions to the right people</span>
+        </div>
+        <div class="tstep f" data-rail="66">
+          <div class="dot"><svg class="ic"><use href="#i-govt"/></svg></div>
+          <span class="tag">2</span>
+          <b>Partner with governments</b>
+          <span>the changemaker's record product starts inside that partnership</span>
+        </div>
+        <div class="tstep f" data-rail="100">
+          <div class="dot"><svg class="ic"><use href="#i-chart"/></svg></div>
+          <span class="tag">3</span>
+          <b>Execute → scale or stop</b>
+          <span>builders + forward-deployed engineers; multi-city only if the thesis proves out</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot small f">Every step has a <strong style="color:#c6d2db">dated abort condition.</strong> If a gate says no, what's built is still a public governance record that did not exist before.</div>
+  </div>
+  <aside class="notes">
+    <p>Three phases. Think tanks first — credibility, sharper evidence, doors to the right officials. Then convert one government into a partner; the record product starts there. Then execute with a small build team plus forward-deployed engineers on the ground, and scale to more cities only if it proves out. Each gate has a dated abort condition.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 16 · THINK TANK + REVENUE ═══════════ -->
+<section class="slide" data-act="Go to market">
+  <div class="wrap">
+    <h2>Think tanks — and the <em>Affinidi</em> revenue path.</h2>
+    <div class="st">The public good has a business behind it.</div>
+    <div class="duo" style="margin-top:clamp(10px,2vh,24px);align-items:start">
+      <div class="blk f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.5em"><svg class="ic" style="font-size:clamp(26px,2.8vw,40px);color:var(--pulse)"><use href="#i-search"/></svg><b style="margin:0;font-size:clamp(15px,1.6vw,21px)">What a think tank is</b></div>
+        <span style="display:block;color:var(--muted);font-size:clamp(12px,1.1vw,15px);line-height:1.55">An umbrella for the credible institutions that issue public-good research and records — universities, policy institutes, civic-tech groups, press. They lend legitimacy Naadi can't manufacture, and they open the doors to government.</span>
+      </div>
+      <div class="blk hi f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.5em"><svg class="ic" style="font-size:clamp(26px,2.8vw,40px);color:var(--pulse)"><use href="#i-cash"/></svg><b style="margin:0;font-size:clamp(15px,1.6vw,21px)">How Affinidi earns</b></div>
+        <span style="display:block;color:var(--muted);font-size:clamp(12px,1.1vw,15px);line-height:1.55"><strong style="color:#c6d2db">Grants</strong> through think-tank partnerships fund the public-good build. <strong style="color:#c6d2db">Systems-integrator consulting</strong> — Affinidi joins RFQs as the trust-infrastructure partner, earning on delivery and identity plumbing.</span>
+      </div>
+    </div>
+    <div class="foot small f">Naadi runs on the <strong style="color:#c6d2db">Affinidi verifiable-trust stack</strong> — the same rails become a repeatable product for other civic and identity deployments.</div>
+  </div>
+  <aside class="notes">
+    <p>Define "think tank" plainly — the umbrella of credible research and record-issuing bodies (universities, policy institutes, civic-tech, press) that lend legitimacy and open government doors. Then the money: grants via those partnerships fund the public-good build, and Affinidi earns as the trust-infrastructure partner in SI consulting and RFQs. Naadi runs on Affinidi's verifiable-trust rails, which become a repeatable product beyond this one deployment.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 17 · ARCHITECTURE ═══════════ -->
+<section class="slide" data-act="Architecture">
+  <div class="wrap">
+    <h2>The <em>architecture.</em></h2>
+    <div class="st">Two identity stacks. The backend holds no keys.</div>
+    <div class="arch">
+      <div class="zone g f">
+        <span class="zl">Naadi apps</span>
+        <div class="nodes">
+          <div class="node g"><svg class="ic"><use href="#i-phone"/></svg><span><b>Citizen app</b>report · vote · rate</span></div>
+          <div class="node g"><svg class="ic"><use href="#i-desktop"/></svg><span><b>Changemaker portal</b>issues · plan · Goodwill</span></div>
+          <div class="node g"><svg class="ic"><use href="#i-govt"/></svg><span><b>Admin portal</b>identity ops</span></div>
+        </div>
+      </div>
+      <div class="arrow f">→</div>
+      <div class="zone g f">
+        <span class="zl">Naadi backend</span>
+        <div class="nodes">
+          <div class="node g"><svg class="ic"><use href="#i-server"/></svg><span><b>API</b>pure logic</span></div>
+          <div class="node g"><svg class="ic"><use href="#i-sigma"/></svg><span><b>Jobs</b>snapshots · Goodwill scores</span></div>
+        </div>
+        <div class="small" style="margin-top:10px;color:var(--warn);display:flex;align-items:center;gap:.5em">
+          <svg class="ic" style="font-size:16px"><use href="#i-key-off"/></svg>no keys here — ever
+        </div>
+      </div>
+      <div class="arrow f">→</div>
+      <div class="zone b f">
+        <span class="zl">Trust services · govt-run</span>
+        <div class="nodes">
+          <div class="node b"><svg class="ic"><use href="#i-ballot"/></svg><span><b>Election-commission attester</b>vouches for who won the seat &amp; signs registered issues</span></div>
+          <div class="node b"><svg class="ic"><use href="#i-fingerprint"/></svg><span><b>Anonymity checker (ZKP)</b>proves "a real resident of this area" — without learning who</span></div>
+          <div class="node b"><svg class="ic"><use href="#i-pen"/></svg><span><b>Signing service &amp; ledger (VTA)</b>always-on signer · append-only record</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="lg"><i></i>Built by Naadi</span>
+      <span class="lb"><i></i>Affinidi verifiable-trust stack</span>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Two identity stacks, one ledger. Citizens are unlinkable: a zero-knowledge proof, generated on their own device, that they are a real resident of this area — the anonymity checker verifies that without ever learning who they are. If it passes, the issue is registered and signed by the election-commission attester. Representatives are attributable, verified against the election record.</p>
+    <p>Naming: the signing service and ledger is the VTA — Verifiable Trust Agent (corrected from "VTI"). Department attester VTCs are removed — not needed. The Naadi backend holds no keys; all signing happens in the government-run trust services on the Affinidi stack. Trust is a property of the architecture — anyone can recompute every score from the public record.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 18 · DEMO ═══════════ -->
+<section class="slide cover" data-act="Demo">
+  <div class="wrap" style="text-align:center">
+    <h2 style="margin-bottom:.15em"><em>Demo.</em></h2>
+    <div class="st" style="margin-bottom:.4em">Let's take the pulse.</div>
+    <div class="small">Fallback: <a href="../product/mockups/hackathon/citizen-onboard.html" style="color:var(--pulse)">product/mockups/hackathon/</a></div>
+  </div>
+  <svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0 130 L200 130 L232 130 L248 96 L266 160 L284 44 L302 130 L340 130 L520 130 L552 130 L568 96 L586 160 L604 44 L622 130 L660 130 L840 130 L872 130 L888 96 L906 160 L924 44 L942 130 L980 130 L1200 130"/>
+  </svg>
+  <aside class="notes">
+    <p>Three minutes: citizen reports → priority votes → changemaker commits with a date → finishes → citizen rates → the Goodwill record updates. If the live env misbehaves, the hackathon mockups are all clickable — narrate over them.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 19 · KEY TAKEAWAYS ═══════════ -->
+<section class="slide" data-act="Close">
+  <div class="wrap">
+    <h2>Key <em>takeaways.</em></h2>
+    <div class="st">Two things to remember.</div>
+    <div class="duo" style="margin-top:clamp(12px,2.4vh,28px)">
+      <div class="blk hi f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.4em"><svg class="ic" style="font-size:clamp(28px,3vw,44px);color:var(--pulse)"><use href="#i-ledger"/></svg><b style="margin:0;font-size:clamp(16px,1.8vw,24px)">A public good</b></div>
+        <div class="lede" style="font-size:clamp(15px,1.7vw,22px)">A <strong>verifiable public performance-record system</strong> for local governance — proof that money can't fake.</div>
+      </div>
+      <div class="blk hi f" style="text-align:left">
+        <div style="display:flex;align-items:center;gap:.5em;margin-bottom:.4em"><svg class="ic" style="font-size:clamp(28px,3vw,44px);color:var(--pulse)"><use href="#i-cash"/></svg><b style="margin:0;font-size:clamp(16px,1.8vw,24px)">A real business</b></div>
+        <div class="lede" style="font-size:clamp(15px,1.7vw,22px)">A genuine <strong>go-to-market and revenue path</strong> for Affinidi — grants, SI consulting, and reusable trust rails.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Just two points. One: it's a verifiable public performance-record system — the public good. Two: it's a real commercial opportunity for Affinidi. Then straight to questions.</p>
+  </aside>
+</section>
+
+<!-- ═══════════ 20 · QUESTIONS ═══════════ -->
+<section class="slide cover" data-act="">
+  <div class="wrap" style="text-align:center">
+    <div class="devanagari">नाडी</div>
+    <h2 style="margin-bottom:.3em">Questions.</h2>
+    <div class="small">Naadi · the civic pulse of India<br>Chaitanya Samprajan</div>
+  </div>
+  <svg class="ecg" viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0 130 L200 130 L232 130 L248 96 L266 160 L284 44 L302 130 L340 130 L520 130 L552 130 L568 96 L586 160 L604 44 L622 130 L660 130 L840 130 L872 130 L888 96 L906 160 L924 44 L942 130 L980 130 L1200 130"/>
+  </svg>
+  <aside class="notes">
+    <p>Close calm. Take questions.</p>
+  </aside>
+</section>
+
+</div>
+
+<!-- presenter view shell -->
+<div id="pv">
+  <header>
+    <div class="pvtitle" id="pv-title">—</div>
+    <div class="pvmeta"><b id="pv-timer">00:00</b><span id="pv-count">– / –</span></div>
+  </header>
+  <div>
+    <div class="pvfrag" id="pv-frag"></div>
+    <div class="pvnotes" id="pv-notes"></div>
+  </div>
+  <footer>
+    <span class="nx">Next: <b id="pv-next">—</b></span>
+    <span class="small">← → drive both windows · click timer to reset</span>
+  </footer>
+</div>
+
+<div class="brand">नाडी · Naadi</div>
+<div class="act" id="act"></div>
+<div class="hint">P · presenter view</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span><b id="cur">1</b> / <span id="tot">20</span></span>
+  <button id="next" aria-label="Next slide">→</button>
+</div>
+<div class="bar"><i id="prog"></i></div>
+
+<script>
+(function(){
+  var PRESENTER = /[?&]presenter/.test(location.search);
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0, frag = 0;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var listeners = [];
+  var autoT = [];
+  function clearAuto(){ autoT.forEach(clearTimeout); autoT = []; }
+
+  function frs(k){ return Array.prototype.slice.call(slides[k].querySelectorAll('.f')); }
+
+  function countUp(el){
+    var t = parseFloat(el.getAttribute('data-count')) || 0;
+    var suf = el.getAttribute('data-suffix') || '';
+    if (reduced){ el.textContent = t + suf; return; }
+    var t0 = null, dur = 1300;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(t * e) + suf;
+      if (p < 1 && el.__counting) requestAnimationFrame(step);
+    }
+    el.__counting = true;
+    requestAnimationFrame(step);
+  }
+
+  function applyFrags(){
+    frs(i).forEach(function(el, k){
+      var on = k < frag;
+      var was = el.classList.contains('show');
+      el.classList.toggle('show', on);
+      if (el.dataset.reveal){
+        var tgt = document.querySelector(el.dataset.reveal);
+        if (tgt) tgt.classList.toggle('show', on);
+      }
+      if (on && !was){
+        el.querySelectorAll('.f-count').forEach(countUp);
+        if (el.classList.contains('f-count')) countUp(el);
+        var r = el.getAttribute('data-rail');
+        if (r){ var rf = el.closest('.tline').querySelector('.railfill'); if (rf) rf.style.width = r + '%'; }
+      }
+      if (!on && was){
+        el.querySelectorAll('.f-count').forEach(function(c){ c.__counting = false; c.textContent = '0' + (c.getAttribute('data-suffix')||''); });
+        if (el.classList.contains('f-count')){ el.__counting = false; el.textContent = '0' + (el.getAttribute('data-suffix')||''); }
+      }
+    });
+    var rails = slides[i].querySelectorAll('.railfill');
+    if (frag === 0) rails.forEach(function(rf){ rf.style.width = '0'; });
+  }
+
+  function emit(){
+    var st = {i: i, frag: frag};
+    listeners.forEach(function(fn){ try{ fn(st); }catch(e){} });
+  }
+
+  function go(n, f){
+    clearAuto();
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    frag = Math.max(0, Math.min(frs(i).length, (f == null ? 0 : f)));
+    slides.forEach(function(el, k){ el.classList.toggle('on', k === i); });
+    applyFrags();
+    if (!PRESENTER){
+      document.getElementById('cur').textContent = i + 1;
+      document.getElementById('act').textContent = slides[i].getAttribute('data-act') || '';
+      document.getElementById('prog').style.width = ((i + 1) / slides.length * 100) + '%';
+      var h = '#' + (i + 1) + (frag ? '.' + frag : '');
+      if (location.hash !== h) history.replaceState(null, '', h);
+    }
+    emit();
+    if (slides[i].hasAttribute('data-auto') && frag < frs(i).length){
+      var base = frag, total = frs(i).length;
+      for (var k = base + 1; k <= total; k++){
+        (function(step, ord){
+          autoT.push(setTimeout(function(){ frag = step; applyFrags(); emit(); hashUp(); }, 500 + 650 * ord));
+        })(k, k - base - 1);
+      }
+    }
+  }
+  function next(){
+    var total = frs(i).length;
+    if (frag < total && slides[i].hasAttribute('data-auto')){ clearAuto(); frag = total; applyFrags(); emit(); hashUp(); }
+    else if (frag < total){ frag++; applyFrags(); emit(); hashUp(); }
+    else go(i + 1, 0);
+  }
+  function prev(){ clearAuto(); if (frag > 0){ frag--; applyFrags(); emit(); hashUp(); } else if (i > 0) go(i - 1, frs(i - 1).length); }
+  function hashUp(){ if (!PRESENTER){ var h = '#' + (i + 1) + (frag ? '.' + frag : ''); history.replaceState(null, '', h); } }
+
+  function info(k){
+    var sl = slides[k];
+    if (!sl) return null;
+    var t = sl.querySelector('h1, h2, .quote');
+    var n = sl.querySelector('.notes');
+    return {
+      title: t ? t.textContent.replace(/\s+/g,' ').trim() : 'Slide ' + (k + 1),
+      notes: n ? n.innerHTML : '<p class="small">No notes.</p>',
+      frags: sl.querySelectorAll('.f').length
+    };
+  }
+
+  window.__deck = {
+    go: go, next: next, prev: prev, info: info,
+    total: slides.length,
+    state: function(){ return {i: i, frag: frag}; },
+    attach: function(fn){ listeners.push(fn); fn({i: i, frag: frag}); }
+  };
+
+  if (PRESENTER){
+    document.body.classList.add('presenter');
+    document.title += ' · Presenter';
+    var host = null;
+    try { host = window.opener && window.opener.__deck; } catch(e){}
+    var T = { title: document.getElementById('pv-title'), notes: document.getElementById('pv-notes'),
+              next: document.getElementById('pv-next'), count: document.getElementById('pv-count'),
+              frag: document.getElementById('pv-frag'), timer: document.getElementById('pv-timer') };
+    var api = host || window.__deck;
+    function render(st){
+      var inf = api.info(st.i), nx = api.info(st.i + 1);
+      T.title.textContent = (st.i + 1) + ' · ' + inf.title;
+      T.notes.innerHTML = inf.notes;
+      T.next.textContent = nx ? nx.title : 'end of deck';
+      T.count.textContent = (st.i + 1) + ' / ' + api.total;
+      T.frag.textContent = inf.frags ? ('build ' + st.frag + ' / ' + inf.frags) : '';
+    }
+    if (host){ host.attach(render); } else {
+      render(window.__deck.state());
+      window.__deck.attach(render);
+      T.notes.insertAdjacentHTML('afterbegin',
+        '<p class="noopener">Opened directly — open the deck first and press P so this window syncs with it.</p>');
+    }
+    var t0 = Date.now();
+    T.timer.addEventListener('click', function(){ t0 = Date.now(); });
+    setInterval(function(){
+      var s = Math.floor((Date.now() - t0) / 1000);
+      T.timer.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }, 1000);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); api.next(); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); api.prev(); }
+      if (e.key === 'Home') api.go(0, 0);
+      if (e.key === 'End') api.go(api.total - 1, 0);
+    });
+    return;
+  }
+
+  document.getElementById('tot').textContent = slides.length;
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    if (e.key === 'Home') go(0, 0);
+    if (e.key === 'End') go(slides.length - 1, 0);
+    if (e.key === 'p' || e.key === 'P'){
+      window.open(location.pathname + '?presenter', 'naadi-presenter', 'width=980,height=720');
+    }
+  });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.changedTouches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 55) (d < 0 ? next() : prev());
+    x0 = null;
+  }, {passive:true});
+
+  var m = (location.hash || '').slice(1).split('.');
+  var hs = parseInt(m[0], 10), hf = parseInt(m[1], 10);
+  go(isNaN(hs) ? 0 : hs - 1, isNaN(hf) ? 0 : hf);
+})();
+</script>
+</body>
+</html>

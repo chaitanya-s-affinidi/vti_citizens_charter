@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naadi · Administration — identity &amp; registration</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<link rel="stylesheet" href="naadi.css"></head>
+<body class="rep bp">
+<div class="mock-bar"><b>Administrator · identity ops</b><span class="sp"></span>
+  <a href="changemaker-record.html">← Back</a></div>
+<div class="stage"><div class="desk">
+  <nav class="sidebar"><span class="brand">Naadi <small>नाडी</small></span>
+    <a class="active" title="Registrations"><span class="ms">shield_person</span><span>Registrations</span></a>
+    <a title="Representatives"><span class="ms">how_to_reg</span><span>Representatives</span></a>
+    <a title="Contestants"><span class="ms">groups</span><span>Contestants</span></a>
+    <a title="Administrators"><span class="ms">manage_accounts</span><span>Administrators</span></a>
+    <a title="Admin ledger"><span class="ms">receipt_long</span><span>Admin ledger</span></a>
+    <div class="foot">A. Krishnan · Deputy Registrar<br>Election Commission desk<br>
+      <span class="chip ok" style="margin-top:6px"><span class="ms s16">verified_user</span>
+      did:webvh · admin since Jan 2026</span></div></nav>
+  <div class="main">
+  <div class="appbar only-narrow"><span class="brand">Naadi <small>नाडी</small></span><span class="sp"></span><button class="iconbtn"><span class="ms">menu</span></button></div>
+
+    <div class="pagehead"><h1>Registration oversight</h1>
+      <span class="sub">One issuing authority · every action below writes a signed ledger entry</span>
+      <span class="sp"></span>
+      <button class="btn"><span class="ms s16">person_add</span>Add changemaker</button></div>
+
+    <div class="pad desk-pad">
+      <div class="grid4">
+        <div class="stat"><b>18,342</b><span>citizens registered</span>
+          <span class="trend">&#9650; +612 this week</span></div>
+        <div class="stat"><b>44 / 48</b><span>elected reps verified</span></div>
+        <div class="stat"><b>27</b><span>contestants registered</span>
+          <span class="trend">&#9650; +5 this week</span></div>
+        <div class="stat"><b>12</b><span>credentials pending</span>
+          <span class="trend bad">&#9650; oldest 11 days</span></div></div>
+
+      <div class="note"><span class="ms s16">groups</span>
+        <span>Naadi issues public identities to <b>two kinds of people</b>: elected representatives
+        (verified against the Election Commission record) and <b>contestants</b> — challengers,
+        independents, NGOs and community organizers who also do public work and want it on the
+        record. No department-staff accounts: they are not stakeholders in the loop.</span></div>
+
+      <h2 class="sec">Representative verification queue — matched against the election record</h2>
+      <div class="tablewrap"><table class="grid">
+        <tr><th>Name</th><th>Ward</th><th class="hide-sm">Election record</th><th class="hide-sm">Term</th><th>Status</th><th></th></tr>
+        <tr class="click"><td>Sunita Meena</td><td>Ward 7</td>
+          <td class="hide-sm"><span class="chip ok"><span class="ms s16">fact_check</span>matched</span></td><td class="hide-sm">2025&ndash;30</td><td><span class="chip prim">ready to issue</span></td>
+          <td><button class="btn small tonal">Issue credential</button></td></tr>
+        <tr class="click"><td>Rajesh Deshmukh</td><td>Ward 12</td>
+          <td class="hide-sm"><span class="chip ok"><span class="ms s16">fact_check</span>matched</span></td><td class="hide-sm">2025&ndash;30</td><td><span class="chip ok">verified · expires term end</span></td>
+          <td><button class="btn small outlined">View</button></td></tr>
+        <tr class="click"><td>Imran Qureshi</td><td>Ward 3</td>
+          <td class="hide-sm"><span class="chip warn">awaiting record row</span></td><td class="hide-sm">2025&ndash;30</td><td><span class="chip warn">blocked on record</span></td>
+          <td><button class="btn small outlined">Recheck</button></td></tr>
+      </table></div>
+
+      <h2 class="sec">Contestant registrations — challengers, independents, NGOs, organizers</h2>
+      <div class="tablewrap"><table class="grid">
+        <tr><th>Name</th><th>Area</th><th class="hide-md">Kind</th><th>KYC</th><th>Status</th><th></th></tr>
+        <tr class="click"><td>Priya Nair</td><td>Ward 12</td>
+          <td class="hide-md">Independent candidate</td><td><span class="chip ok">Aadhaar KYC</span></td>
+          <td><span class="chip prim">ready to issue</span></td>
+          <td><button class="btn small tonal">Issue credential</button></td></tr>
+        <tr class="click"><td>Seva Sahayog (NGO)</td><td>Ward 7</td>
+          <td class="hide-md">Registered NGO</td><td><span class="chip ok">org + trustee KYC</span></td>
+          <td><span class="chip ok">verified</span></td>
+          <td><button class="btn small outlined">View</button></td></tr>
+        <tr class="click"><td>M. Iqbal</td><td>Ward 3</td>
+          <td class="hide-md">Community organizer</td><td><span class="chip warn">KYC in review</span></td>
+          <td><span class="chip warn">pending</span></td>
+          <td><button class="btn small outlined">Review</button></td></tr>
+      </table></div>
+
+      <div class="note"><span class="ms s16">policy</span>
+        This portal is an operations surface, never a discretionary gate: no admin action can
+        hide, edit or reweight ledger content. Representative verification simply executes the
+        election-record match &mdash; it cannot decline a validly elected representative. Every
+        action on this screen is itself a signed, publicly auditable ledger entry.</div>
+    </div>
+  </div>
+</div></div>
+</body></html>
