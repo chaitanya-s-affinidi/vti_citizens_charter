@@ -12,6 +12,9 @@ Thumbs.db
 .claude/
 .agent/
 
+# Local reference material (not shared)
+reference/
+
 # Temporary
 *.tmp
 *.log
