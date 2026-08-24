@@ -13,7 +13,7 @@ Thumbs.db
 .agent/
 
 # Local reference material (not shared)
-reference/
+engg/references/
 
 # Temporary
 *.tmp
